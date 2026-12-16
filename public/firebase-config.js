@@ -1,5 +1,5 @@
 window.FB_CONFIG = {
-  apiKey: "",
+  apiKey: "AIzaSyDCHrokmGOS3KTUW-hkPM7n2TI1oJrOJy",
   authDomain: "aile-sohbet-3facc.firebaseapp.com",
   projectId: "aile-sohbet-3facc",
   storageBucket: "aile-sohbet-3facc.firebasestorage.app",
