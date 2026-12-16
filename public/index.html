@@ -35,19 +35,16 @@ header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;g
 .grow{flex:1;min-width:0}
 .center{margin:auto;width:100%;max-width:23rem;padding:1.2rem;display:flex;flex-direction:column;gap:.75rem}
 
-/* Avatar & Badges */
 .av{width:2.9rem;height:2.9rem;border-radius:50%;background:#00a884;color:#06201a;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;overflow:hidden;position:relative}
 .av img{width:100%;height:100%;object-fit:cover}
 .pick{width:6rem;height:6rem;font-size:2rem;align-self:center;cursor:pointer;border:2px dashed #00a884;background:#202c33;color:#e9edef}
 .bd{background:#00a884;color:#06201a;border-radius:99px;font-size:.7rem;font-weight:800;padding:.12rem .48rem;display:inline-block}
 .online-dot{color:#00a884;font-weight:600}
 
-/* WhatsApp Top Tabs */
 .tabs{background:#202c33;display:flex;border-bottom:1px solid #2a3942;flex:none}
 .tab{flex:1;background:transparent;border-radius:0;padding:.65rem .3rem;color:#8696a0;font-size:.86rem;font-weight:700;border-bottom:3px solid transparent}
 .tab.act{color:#00a884;border-bottom-color:#00a884}
 
-/* Lists */
 .srch{padding:.55rem .8rem;background:#0b141a;flex:none}
 .srch input{border-radius:99px;background:#202c33;border:0;padding:.55rem 1rem}
 .pane{flex:1;overflow-y:auto;padding:0 .5rem 5.5rem}
@@ -58,7 +55,6 @@ header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;g
 .empty{text-align:center;color:#8696a0;padding:3rem 1rem;line-height:1.5}.empty span{display:block;font-size:2.8rem;margin-bottom:.4rem}
 .fab{position:fixed;right:1rem;bottom:calc(1.1rem + env(safe-area-inset-bottom));border-radius:1rem;padding:.85rem 1.15rem;font-size:.95rem;box-shadow:0 4px 14px rgba(0,0,0,.45);z-index:10}
 
-/* Chat Screen */
 #msgs{flex:1;overflow-y:auto;padding:.7rem .75rem;display:flex;flex-direction:column;gap:.35rem;background:#0b141a}
 .bub{max-width:82%;padding:.45rem .65rem;border-radius:.75rem;word-break:break-word;white-space:pre-wrap;position:relative;font-size:.94rem;line-height:1.38}
 .me{align-self:flex-end;background:#005c4b;border-top-right-radius:.15rem}
@@ -72,7 +68,6 @@ header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;g
 .react-badge{position:absolute;bottom:-.65rem;right:.4rem;background:#202c33;border:1px solid #2a3942;border-radius:99px;padding:0 .35rem;font-size:.75rem}
 .has-react{margin-bottom:.65rem}
 
-/* Reply & Emoji Bar */
 #reply-bar{background:#182229;padding:.45rem .8rem;display:flex;align-items:center;justify-content:space-between;border-left:4px solid #00a884;font-size:.82rem}
 #emoji-bar{background:#202c33;padding:.45rem .6rem;display:flex;gap:.4rem;overflow-x:auto;border-top:1px solid #2a3942}
 #emoji-bar button{padding:.35rem .5rem;font-size:1.25rem;background:transparent}
@@ -80,13 +75,11 @@ header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;g
 .bar input{border-radius:99px;padding:.6rem .9rem}
 .icon-btn{padding:.55rem .65rem;border-radius:50%;background:transparent;font-size:1.15rem}
 
-/* Message Context Menu */
 #ctx-menu{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;display:flex;align-items:center;justify-content:center;padding:1rem}
 .ctx-card{background:#202c33;border-radius:1rem;padding:.8rem;width:100%;max-width:19rem;display:flex;flex-direction:column;gap:.45rem}
 .ctx-reacts{display:flex;justify-content:space-around;padding-bottom:.4rem;border-bottom:1px solid #2a3942}
 .ctx-reacts button{font-size:1.4rem;padding:.3rem;background:transparent}
 
-/* Video & Voice Call Overlay */
 .ov{position:fixed;inset:0;background:rgba(11,20,26,.96);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center;padding:1rem}
 #rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1}
 #lv{position:absolute;right:.8rem;top:calc(.8rem + env(safe-area-inset-top));width:28%;max-width:8.5rem;aspect-ratio:3/4;object-fit:cover;border-radius:.85rem;background:#202c33;border:2px solid #00a884;z-index:3;transform:scaleX(-1)}
@@ -95,15 +88,14 @@ header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;g
 #callov.vid #k-av,#callov.vid #k-dbg{display:none}
 .call-ctrls{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;background:rgba(32,44,51,.85);padding:.7rem;border-radius:1.2rem;backdrop-filter:blur(6px)}
 
-/* Cards & Banners */
 .card{background:#202c33;border-radius:.9rem;padding:.9rem;margin-bottom:.65rem;display:flex;flex-direction:column;gap:.6rem}
 #off{background:#b45309;color:#fff;text-align:center;font-size:.78rem;padding:.3rem;flex:none}
 #inapp{background:#1d4ed8;color:#fff;text-align:center;font-size:.78rem;padding:.35rem;flex:none}
 #toasts{position:fixed;top:4rem;inset-inline:1rem;z-index:99;display:flex;flex-direction:column;gap:.4rem;align-items:center;pointer-events:none}
 .t{background:#202c33;border:1px solid #00a884;border-radius:.8rem;padding:.6rem .95rem;font-size:.84rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .t.e{border-color:#e11d48}
-#qrcode{background:#fff;padding:10px;border-radius:10px;align-self:center;display:none}
-#qr-reader{width:100%;border-radius:10px;overflow:hidden;display:none}
+#qrcode{background:#fff;padding:14px;border-radius:12px;align-self:center;display:none}
+#qr-reader{width:100%;border-radius:12px;overflow:hidden;display:none}
 </style>
 </head>
 <body>
@@ -132,7 +124,7 @@ header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;g
 
 <!-- MAIN WHATSAPP HOME SCREEN -->
 <div id="app" class="screen hidden">
-  <div id="off" class="hidden">İnternet yok. Eski mesajları okuyabilir veya <b>Aile → İnternetsiz LAN</b> modunu kullanabilirsiniz.</div>
+  <div id="off" class="hidden">İnternet yok. Eski mesajları okuyabilir veya <b>📡 LAN</b> modunu kullanabilirsiniz.</div>
   <div id="inapp" class="hidden">Uygulama içi tarayıcıda kamera çalışmayabilir. Sağ üstteki ⋮ menüsünden Chrome/Safari'de açın.</div>
   <header>
     <div class="row grow">
@@ -568,7 +560,6 @@ auth.onAuthStateChanged(async u => {
     paintMe(); renderStatuses();
   } catch (e) { toast("Profil yüklenemedi: " + (e.code || e.message), true); }
 
-  // Çevrimiçi kalp atışı (45 saniyede bir)
   presenceTimer = setInterval(() => {
     if (me && navigator.onLine) db.doc("users/" + me).set({ lastSeen:Date.now() }, { merge:true }).catch(() => {});
   }, 45000);
@@ -669,8 +660,7 @@ async function postStatus(photoData = "") {
   if (!txt && !photoData) return toast("Durum yazısı yazın veya fotoğraf seçin.", true);
   try {
     const payload = { statusText: txt, statusAt: Date.now() };
-    if (photoData) payload.statusPhoto = photoData;
-    else payload.statusPhoto = "";
+    payload.statusPhoto = photoData || "";
     await db.doc("users/" + me).set(payload, { merge:true });
     usersMap[me] = { ...(usersMap[me] || {}), ...payload };
     $("st-in").value = "";
@@ -919,7 +909,6 @@ function mkpc(stream, ref, side) {
   const pc = new RTCPeerConnection({ iceServers: getIceServers(), iceTransportPolicy: "all" });
   stream.getTracks().forEach(t => pc.addTrack(t, stream));
 
-  // Ses ve görüntü kanallarını tek bir MediaStream'de birleştir
   const remoteStream = new MediaStream();
   pc.ontrack = e => {
     const tracks = (e.streams && e.streams[0]) ? e.streams[0].getTracks() : [e.track];
@@ -1095,15 +1084,36 @@ function lanSetupChannel(ch) {
   lanDc.onmessage = e => lanBubble(e.data, "ot");
 }
 function lanPack(desc) {
-  const lines = desc.sdp.split("\r\n").filter(l => /^(v=|o=|s=|t=|m=|c=|a=(ice-ufrag|ice-pwd|fingerprint|setup|mid|sctp-port|candidate))/.test(l));
-  return JSON.stringify({ t: desc.type === "offer" ? "o" : "a", s: lines.join("\r\n") + "\r\n" });
+  const s = desc.sdp;
+  const ufrag = (s.match(/a=ice-ufrag:([^\r\n]+)/) || [])[1] || "";
+  const pwd = (s.match(/a=ice-pwd:([^\r\n]+)/) || [])[1] || "";
+  const fp = (s.match(/a=fingerprint:sha-256 ([^\r\n]+)/) || [])[1] || "";
+  const cands = [...s.matchAll(/a=candidate:(\S+ \d+ udp \d+ \S+ \d+ typ host[^\r\n]*)/gi)].map(m => m[1]);
+  return JSON.stringify({ t: desc.type === "offer" ? "o" : "a", u: ufrag, p: pwd, f: fp, c: cands.slice(0, 3) });
+}
+function lanUnpack(raw) {
+  const o = JSON.parse(raw.trim());
+  if (o.s) return { type: o.t === "o" ? "offer" : "answer", sdp: o.s };
+  const role = o.t === "o" ? "actpass" : "active";
+  const cLines = (o.c || []).map(c => `a=candidate:${c}`).join("\r\n");
+  const sdp = [
+    "v=0", "o=- 0 2 IN IP4 127.0.0.1", "s=-", "t=0 0",
+    "a=group:BUNDLE 0", "a=msid-semantic: WMS",
+    "m=application 9 UDP/DTLS/SCTP webrtc-datachannel",
+    "c=IN IP4 0.0.0.0",
+    `a=ice-ufrag:${o.u}`, `a=ice-pwd:${o.p}`,
+    `a=fingerprint:sha-256 ${o.f}`,
+    `a=setup:${role}`, "a=mid:0", "a=sctp-port:5000",
+    cLines, ""
+  ].filter(Boolean).join("\r\n");
+  return { type: o.t === "o" ? "offer" : "answer", sdp };
 }
 function lanShowQR(txt) {
   $("lan-local").value = txt;
   const box = $("qrcode"); box.innerHTML = "";
   if (window.QRCode) {
     box.style.display = "block";
-    new QRCode(box, { text: txt, width: 210, height: 210, correctLevel: QRCode.CorrectLevel.L });
+    new QRCode(box, { text: txt, width: 260, height: 260, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
   }
 }
 async function lanWaitIce() {
@@ -1111,7 +1121,7 @@ async function lanWaitIce() {
   await new Promise(r => {
     const fn = () => { if (lanPc.iceGatheringState === "complete") { lanPc.removeEventListener("icegatheringstatechange", fn); r(); } };
     lanPc.addEventListener("icegatheringstatechange", fn);
-    setTimeout(r, 2000);
+    setTimeout(r, 1500);
   });
 }
 
@@ -1246,21 +1256,28 @@ const A = {
     lanPc.ondatachannel = e => lanSetupChannel(e.channel);
     A.lanScan();
   },
-  lanScan: () => {
+  lanScan: async () => {
     if (!window.Html5Qrcode) return toast("QR tarayıcı yüklenemedi, alttan kodu yapıştırın.", true);
     const rd = $("qr-reader"); rd.style.display = "block";
-    lanQr = new Html5Qrcode("qr-reader");
-    lanQr.start({ facingMode:"environment" }, { fps:10, qrbox:210 }, async txt => {
-      await lanQr.stop(); rd.style.display = "none";
-      $("lan-remote").value = txt; A.lanApply();
-    }).catch(() => toast("Kamera açılamadı, alttaki yapıştırma kutusunu kullanın.", true));
+    if (lanQr) { try { await lanQr.stop(); } catch (_) {} }
+    lanQr = new Html5Qrcode("qr-reader", { experimentalFeatures: { useBarCodeDetectorIfSupported: true }, verbose: false });
+    lanQr.start(
+      { facingMode: "environment" },
+      { fps: 15, aspectRatio: 1.0 },
+      async txt => {
+        await lanQr.stop().catch(() => {});
+        rd.style.display = "none";
+        $("lan-remote").value = txt;
+        A.lanApply();
+      }
+    ).catch(() => toast("Kamera açılamadı, alttaki yapıştırma kutusunu kullanın.", true));
   },
   lanCopy: () => { navigator.clipboard?.writeText($("lan-local").value); toast("Kod kopyalandı!"); },
   lanApply: async () => {
     try {
-      const obj = JSON.parse($("lan-remote").value.trim());
-      await lanPc.setRemoteDescription({ type: obj.t === "o" ? "offer" : "answer", sdp: obj.s });
-      if (!lanIsHost && obj.t === "o") {
+      const desc = lanUnpack($("lan-remote").value);
+      await lanPc.setRemoteDescription(desc);
+      if (!lanIsHost && desc.type === "offer") {
         const ans = await lanPc.createAnswer();
         await lanPc.setLocalDescription(ans);
         await lanWaitIce();
