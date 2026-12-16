@@ -23,6 +23,8 @@ exports.handler = async ev => {
   if (ev.httpMethod !== "POST") return J(405, { error: "POST gerekli" });
   let b; try { b = JSON.parse(ev.body || "{}"); } catch { return J(400, { error: "Geçersiz istek" }); }
   const phone = norm(b.phone); if (!phone) return J(400, { error: "Geçersiz numara" });
+  const allow = String(process.env.FAMILY_PHONES || "").split(",").map(norm).filter(Boolean);
+  if (allow.length && !allow.includes(phone)) return J(403, { error: "Bu numara aile listesinde yok." });
   const a = ev.queryStringParameters && ev.queryStringParameters.a, ref = db.doc("otp/" + phone);
 
   if (a === "send") {
