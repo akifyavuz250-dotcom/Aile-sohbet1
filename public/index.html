@@ -94,7 +94,7 @@ header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;g
 #toasts{position:fixed;top:4rem;inset-inline:1rem;z-index:99;display:flex;flex-direction:column;gap:.4rem;align-items:center;pointer-events:none}
 .t{background:#202c33;border:1px solid #00a884;border-radius:.8rem;padding:.6rem .95rem;font-size:.84rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.4)}
 .t.e{border-color:#e11d48}
-#qrcode{background:#fff;padding:14px;border-radius:12px;align-self:center;display:none}
+#qrcode{background:#fff;padding:16px;border-radius:12px;align-self:center;display:none}
 #qr-reader{width:100%;border-radius:12px;overflow:hidden;display:none}
 </style>
 </head>
@@ -517,8 +517,8 @@ async function go() {
       $("a-go").textContent = "Giriş yap"; $("a-code").focus();
       toast("Kod SMS ile gönderildi.");
     } else {
-      const code = $("a-code").value.replace(/\D/g, "");
-      if (code.length !== 6) throw new Error("6 haneli kodu yazın.");
+      const code = $("a-code").value.replace(/\D/g, "").trim();
+      if (code.length !== 6) throw new Error("SMS ile gelen 6 haneli kodu yazın.");
       regName = $("a-name").value.trim();
       const j = await api("verify", { phone, code });
       await auth.signInWithCustomToken(j.token);
@@ -1064,7 +1064,7 @@ function reject() {
   db.collection("calls").doc(id).update({ status:"rejected" }).catch(() => {});
 }
 
-/* ---------- İnternetsiz Yerel Ağ (LAN) QR Modu ---------- */
+/* ---------- İnternetsiz Yerel Ağ (LAN) QR Modu (Sıfır SDP Bozulması) ---------- */
 let lanPc = null, lanDc = null, lanIsHost = false, lanQr = null;
 function lanBubble(txt, who) {
   const d = document.createElement("div");
@@ -1083,37 +1083,44 @@ function lanSetupChannel(ch) {
   };
   lanDc.onmessage = e => lanBubble(e.data, "ot");
 }
-function lanPack(desc) {
-  const s = desc.sdp;
-  const ufrag = (s.match(/a=ice-ufrag:([^\r\n]+)/) || [])[1] || "";
-  const pwd = (s.match(/a=ice-pwd:([^\r\n]+)/) || [])[1] || "";
-  const fp = (s.match(/a=fingerprint:sha-256 ([^\r\n]+)/) || [])[1] || "";
-  const cands = [...s.matchAll(/a=candidate:(\S+ \d+ udp \d+ \S+ \d+ typ host[^\r\n]*)/gi)].map(m => m[1]);
-  return JSON.stringify({ t: desc.type === "offer" ? "o" : "a", u: ufrag, p: pwd, f: fp, c: cands.slice(0, 3) });
+async function zipStr(str) {
+  if (typeof CompressionStream === "undefined") return str;
+  const cs = new CompressionStream("deflate-raw");
+  const w = cs.writable.getWriter();
+  w.write(new TextEncoder().encode(str));
+  w.close();
+  const buf = await new Response(cs.readable).arrayBuffer();
+  let bin = "";
+  new Uint8Array(buf).forEach(b => bin += String.fromCharCode(b));
+  return "Z:" + btoa(bin);
 }
-function lanUnpack(raw) {
-  const o = JSON.parse(raw.trim());
-  if (o.s) return { type: o.t === "o" ? "offer" : "answer", sdp: o.s };
-  const role = o.t === "o" ? "actpass" : "active";
-  const cLines = (o.c || []).map(c => `a=candidate:${c}`).join("\r\n");
-  const sdp = [
-    "v=0", "o=- 0 2 IN IP4 127.0.0.1", "s=-", "t=0 0",
-    "a=group:BUNDLE 0", "a=msid-semantic: WMS",
-    "m=application 9 UDP/DTLS/SCTP webrtc-datachannel",
-    "c=IN IP4 0.0.0.0",
-    `a=ice-ufrag:${o.u}`, `a=ice-pwd:${o.p}`,
-    `a=fingerprint:sha-256 ${o.f}`,
-    `a=setup:${role}`, "a=mid:0", "a=sctp-port:5000",
-    cLines, ""
-  ].filter(Boolean).join("\r\n");
-  return { type: o.t === "o" ? "offer" : "answer", sdp };
+async function unzipStr(raw) {
+  const t = String(raw || "").trim();
+  if (!t.startsWith("Z:")) return t;
+  const bin = atob(t.slice(2));
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  const ds = new DecompressionStream("deflate-raw");
+  const w = ds.writable.getWriter();
+  w.write(arr);
+  w.close();
+  return await new Response(ds.readable).text();
+}
+async function lanPack(desc) {
+  return await zipStr(JSON.stringify({ type: desc.type, sdp: desc.sdp }));
+}
+async function lanUnpack(raw) {
+  const jsonText = await unzipStr(raw);
+  const o = JSON.parse(jsonText);
+  if (o.type && o.sdp) return { type: o.type, sdp: o.sdp };
+  throw new Error("Bilinmeyen format");
 }
 function lanShowQR(txt) {
   $("lan-local").value = txt;
   const box = $("qrcode"); box.innerHTML = "";
   if (window.QRCode) {
     box.style.display = "block";
-    new QRCode(box, { text: txt, width: 260, height: 260, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
+    new QRCode(box, { text: txt, width: 250, height: 250, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
   }
 }
 async function lanWaitIce() {
@@ -1227,6 +1234,8 @@ const A = {
     $("lan-chat").classList.add("hidden");
     $("lan-btns").classList.remove("hidden");
     $("lan-step").classList.add("hidden");
+    $("qrcode").style.display = "none";
+    $("qr-reader").style.display = "none";
   },
   closeLan: () => {
     if (lanQr) lanQr.stop().catch(() => {});
@@ -1243,7 +1252,7 @@ const A = {
     const off = await lanPc.createOffer();
     await lanPc.setLocalDescription(off);
     await lanWaitIce();
-    lanShowQR(lanPack(lanPc.localDescription));
+    lanShowQR(await lanPack(lanPc.localDescription));
     $("lan-scan-btn").classList.remove("hidden");
     $("lan-scan-btn").textContent = "2. Karşı Telefonun Cevap QR'ını Oku";
   },
@@ -1275,16 +1284,22 @@ const A = {
   lanCopy: () => { navigator.clipboard?.writeText($("lan-local").value); toast("Kod kopyalandı!"); },
   lanApply: async () => {
     try {
-      const desc = lanUnpack($("lan-remote").value);
+      const desc = await lanUnpack($("lan-remote").value);
+      if (desc.type === "offer" && lanIsHost) {
+        return toast("Bu bir oda kurma QR kodu. Oda kuran kişi bunu okutmamalı.", true);
+      }
+      if (desc.type === "answer" && !lanIsHost) {
+        return toast("Bu cevap QR kodunu oda kuran telefon okutmalı.", true);
+      }
       await lanPc.setRemoteDescription(desc);
       if (!lanIsHost && desc.type === "offer") {
         const ans = await lanPc.createAnswer();
         await lanPc.setLocalDescription(ans);
         await lanWaitIce();
         $("lan-step-txt").textContent = "2. Şimdi bu Cevap QR kodunu oda kuran telefona okut:";
-        lanShowQR(lanPack(lanPc.localDescription));
+        lanShowQR(await lanPack(lanPc.localDescription));
       }
-    } catch (_) { toast("Geçersiz bağlantı kodu.", true); }
+    } catch (e) { toast("Kod okunamadı: " + (e.message || "Tekrar deneyin"), true); }
   },
   lanSend: () => {
     const t = $("lan-in").value.trim();
@@ -1350,6 +1365,10 @@ $("c-photo").addEventListener("change", async e => {
 });
 
 $("q").addEventListener("input", renderList);
+$("a-code").addEventListener("input", () => {
+  const clean = $("a-code").value.replace(/\D/g, "");
+  if (clean.length === 6 && stage === 1 && !$("a-go").disabled) go();
+});
 $("m-in").addEventListener("input", () => {
   if (!other || !me) return;
   clearTimeout(typingTimer);
