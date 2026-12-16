@@ -44,6 +44,22 @@ header b{font-size:1.05rem}
 .t.e{border-color:#e11d48}
 .fab{position:fixed;right:1.1rem;bottom:calc(1.1rem + env(safe-area-inset-bottom));width:3.5rem;height:3.5rem;border-radius:50%;font-size:1.4rem;padding:0}
 small{color:#8696a0}
+.av{overflow:hidden;padding:0}.av img{width:100%;height:100%;object-fit:cover}
+.pick{width:6.5rem;height:6.5rem;font-size:2rem;align-self:center;cursor:pointer;border:2px dashed #00a884;background:#202c33;color:#e9edef}
+.home{padding:.8rem 1rem}.home .av{cursor:pointer}
+#q{border-radius:99px}.srch{padding:.6rem .8rem}
+#list{padding:0 .6rem 6rem}
+.th{border:0;background:#111b21;border-radius:1rem;margin-bottom:.45rem;cursor:pointer}
+.th .av{width:3.2rem;height:3.2rem}.th b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fab{width:auto;border-radius:99px;padding:0 1.2rem;font-size:1rem}
+.empty{text-align:center;color:#8696a0;padding:3rem 1rem}.empty span{display:block;font-size:3rem}
+#inapp{background:#1d4ed8;color:#fff;text-align:center;font-size:.8rem;padding:.4rem .6rem}
+#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+#lv{position:absolute;right:.8rem;top:calc(.8rem + env(safe-area-inset-top));width:28%;max-width:9rem;aspect-ratio:3/4;object-fit:cover;border-radius:.8rem;background:#202c33;z-index:2}
+#callov.vid{justify-content:flex-end;padding-bottom:calc(5rem + env(safe-area-inset-bottom));text-shadow:0 1px 4px #000}
+#callov.vid>*{position:relative}#callov.vid>video{position:absolute}
+#callov.vid #k-av,#callov.vid #k-dbg{display:none}
+.ov .row{flex-wrap:wrap;justify-content:center}
 </style>
 </head>
 <body>
@@ -55,11 +71,14 @@ small{color:#8696a0}
   <p>Önce <b>firebase-config.js</b> dosyasına Firebase ayarlarınızı yapıştırmalısınız. KURULUM adımlarına bakın.</p>
 </div></div>
 
-<div id="auth" class="screen hidden"><div class="center">
+<div id="auth" class="screen hidden" style="overflow-y:auto"><div class="center">
   <h1 style="margin:0;text-align:center">💬 Aile Sohbet</h1>
   <small style="text-align:center">Telefon numaranıza SMS ile gelen kodla giriş yapın.</small>
   <input id="a-num" type="tel" inputmode="tel" placeholder="Telefon (örn. 0555 123 45 67)" maxlength="20" autocomplete="tel">
   <input id="a-code" class="hidden" inputmode="numeric" placeholder="SMS ile gelen 6 haneli kod" maxlength="6" autocomplete="one-time-code">
+  <label id="a-pick" class="av pick hidden" for="a-photo">📷</label>
+  <small id="a-hint" class="hidden" style="text-align:center">Profil fotoğrafı eklemek için dokunun (isteğe bağlı)</small>
+  <input id="a-photo" type="file" accept="image/*" class="hidden">
   <input id="a-name" class="hidden" placeholder="Adınız (yeni hesapsa)" maxlength="30">
   <button class="g" data-a="go" id="a-go">Kod gönder</button>
   <button data-a="mode" id="a-mode" class="hidden">Numarayı değiştir</button>
@@ -67,26 +86,31 @@ small{color:#8696a0}
 
 <div id="app" class="screen hidden">
   <div id="off" class="hidden">İnternet yok. Yazdığınız mesajlar sıraya alınır, bağlanınca gönderilir.</div>
-  <header><b id="h-me">Aile Sohbet</b><button data-a="logout" style="padding:.4rem .7rem;font-size:.75rem">Çıkış</button></header>
+  <div id="inapp" class="hidden">Instagram içinde arama ve kamera çalışmayabilir. Sağ üstteki ⋮ menüsünden tarayıcıda açın.</div>
+  <header class="home"><div class="row grow"><label class="av" id="me-av" for="me-photo" title="Fotoğrafı değiştir"></label><div class="grow"><b id="h-me">Aile Sohbet</b><br><small>Fotoğrafı değiştirmek için dokunun</small></div></div><button data-a="logout" style="padding:.4rem .7rem;font-size:.75rem">Çıkış</button></header>
+  <input id="me-photo" type="file" accept="image/*" class="hidden">
+  <div class="srch"><input id="q" type="search" placeholder="🔍 Sohbet ara" autocomplete="off"></div>
   <div id="list"></div>
-  <button class="g fab" data-a="new">＋</button>
+  <button class="g fab" data-a="new">＋ Yeni sohbet</button>
 </div>
 
 <div id="chat" class="screen hidden" style="z-index:20;background:#0b141a">
   <header><div class="row"><button data-a="back" style="padding:.4rem .7rem">←</button><div class="av" id="c-av" style="width:2.2rem;height:2.2rem"></div><div><b id="c-name"></b><br><small id="c-num"></small></div></div>
-  <button class="g" data-a="dial">📞</button></header>
+  <div class="row"><button class="g" data-a="dial" aria-label="Sesli arama">📞</button><button class="g" data-a="vdial" aria-label="Görüntülü arama">📹</button></div></header>
   <div id="msgs"></div>
   <div class="bar"><input id="m-in" placeholder="Mesaj yazın" autocomplete="off"><button class="g" data-a="send">Gönder</button></div>
 </div>
 
 <div id="callov" class="ov hidden" style="z-index:60;background:#0b141a">
+  <video id="rv" class="hidden" autoplay playsinline muted></video>
+  <video id="lv" class="hidden" autoplay playsinline muted></video>
   <div class="av" id="k-av" style="width:5rem;height:5rem;font-size:2rem"></div>
   <h2 id="k-name" style="margin:0"></h2><div id="k-st" style="color:#8696a0"></div><div id="k-time" style="font-size:2rem;font-weight:800">00:00</div>
   <pre id="k-dbg" style="font-size:.72rem;color:#8696a0;margin:0;text-align:left;white-space:pre-wrap"></pre>
-  <div class="row"><button data-a="mute" id="k-mute">🎙️ Sessiz</button><button data-a="spk" id="k-spk">🔊 Hoparlör</button><button class="r" data-a="hang">📴 Kapat</button></div>
+  <div class="row"><button data-a="mute" id="k-mute">🎙️ Sessiz</button><button data-a="spk" id="k-spk">🔊 Hoparlör</button><button data-a="cam" id="k-cam" class="hidden">📷 Kamera kapat</button><button data-a="flip" id="k-flip" class="hidden">🔄 Çevir</button><button class="r" data-a="hang">📴 Kapat</button></div>
 </div>
 <div id="incov" class="ov hidden" style="z-index:70">
-  <small>GELEN ARAMA</small><h2 id="i-name" style="margin:0"></h2>
+  <div class="av" id="i-av" style="width:5rem;height:5rem;font-size:2rem"></div><small id="i-kind">GELEN ARAMA</small><h2 id="i-name" style="margin:0"></h2>
   <div class="row"><button class="r" data-a="rej">Reddet</button><button class="g" data-a="acc">Cevapla</button></div>
 </div>
 
@@ -110,9 +134,39 @@ let readMap = {}; try { readMap = JSON.parse(localStorage.getItem("aile-read") |
 const saveRead = () => { try { localStorage.setItem("aile-read", JSON.stringify(readMap)); } catch (_) {} };
 
 let me = null, myName = "", regName = "", stage = 0, phone = "", chats = {}, names = {}, other = null, unsubs = [], msgUn = null, first = true;
+let regPhoto = "", photos = {}, asked = {}, msgDead = false;
 let call = null, inc = null, ringT = null, actx = null, spkLow = false;
 
 function toast(m, e) { const el = document.createElement("div"); el.className = "t" + (e ? " e" : ""); el.textContent = m; $("toasts").appendChild(el); setTimeout(() => el.remove(), e ? 5000 : 2600); }
+
+/* ---------- Fotoğraf (küçültülüp Firestore'da saklanır) ---------- */
+const okPhoto = p => typeof p === "string" && p.length < 200000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
+const face = (uid, nm) => okPhoto(photos[uid]) ? `<img src="${photos[uid]}" alt="">` : esc(ini(nm));
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => { const side = Math.min(img.width, img.height), c = document.createElement("canvas"); c.width = c.height = 256;
+      c.getContext("2d").drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 256, 256); URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", .75)); };
+    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("Fotoğraf açılamadı.")); };
+    img.src = url;
+  });
+}
+function paintMe() { $("me-av").innerHTML = face(me, myName); }
+function paintOther() { if (other) $("c-av").innerHTML = face(other, names[other] || other); }
+async function loadUser(n) {
+  if (asked[n]) return; asked[n] = true;
+  try { const d = await db.doc("users/" + n).get(); if (!d.exists) { asked[n] = false; return; }
+    const u = d.data(); names[n] = u.name || n; photos[n] = u.photo || ""; renderList(); paintOther();
+    if (other === n) $("c-name").textContent = names[n];
+  } catch (_) { asked[n] = false; }
+}
+$("a-photo").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return;
+  try { regPhoto = await shrink(f); $("a-pick").innerHTML = `<img src="${regPhoto}" alt="">`; } catch (x) { toast(x.message, true); } });
+$("me-photo").addEventListener("change", async e => { const f = e.target.files[0]; e.target.value = ""; if (!f || !me) return;
+  try { const p = await shrink(f); await db.doc("users/" + me).set({ photo:p }, { merge:true }); photos[me] = p; paintMe(); toast("Fotoğraf güncellendi."); }
+  catch (x) { toast("Fotoğraf kaydedilemedi: " + (x.code || x.message), true); } });
+$("q").addEventListener("input", () => renderList());
+if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) $("inapp").classList.remove("hidden");
 
 /* ---------- Ses ---------- */
 const ctx = () => { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state !== "running") actx.resume(); return actx; };
@@ -127,14 +181,14 @@ async function api(a, body) {
   let r; try { r = await fetch("/.netlify/functions/otp?a=" + a, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) }); } catch (_) { throw new Error("İnternet bağlantısı yok."); }
   const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Sunucu hatası (" + r.status + ")"); return j;
 }
-function resetAuth() { stage = 0; phone = ""; ["a-code", "a-name", "a-mode"].forEach(i => $(i).classList.add("hidden")); $("a-num").readOnly = false; $("a-code").value = ""; $("a-go").textContent = "Kod gönder"; }
+function resetAuth() { stage = 0; phone = ""; ["a-code", "a-name", "a-mode", "a-pick", "a-hint"].forEach(i => $(i).classList.add("hidden")); regPhoto = ""; $("a-pick").textContent = "📷"; $("a-photo").value = ""; $("a-num").readOnly = false; $("a-code").value = ""; $("a-go").textContent = "Kod gönder"; }
 async function go() {
   $("a-go").disabled = true;
   try {
     if (stage === 0) {
       const n = norm($("a-num").value); if (!n) throw new Error("Geçerli bir telefon numarası yazın.");
       await api("send", { phone:n }); phone = n; stage = 1; $("a-num").readOnly = true;
-      ["a-code", "a-name", "a-mode"].forEach(i => $(i).classList.remove("hidden")); $("a-go").textContent = "Giriş yap"; $("a-code").focus(); toast("Kod SMS ile gönderildi.");
+      ["a-code", "a-name", "a-mode", "a-pick", "a-hint"].forEach(i => $(i).classList.remove("hidden")); $("a-go").textContent = "Giriş yap"; $("a-code").focus(); toast("Kod SMS ile gönderildi.");
     } else {
       const code = $("a-code").value.replace(/\D/g, ""); if (code.length !== 6) throw new Error("6 haneli kodu yazın.");
       regName = $("a-name").value.trim(); const j = await api("verify", { phone, code }); await auth.signInWithCustomToken(j.token);
@@ -145,13 +199,21 @@ async function go() {
 auth.onAuthStateChanged(async u => {
   unsubs.forEach(f => f()); unsubs = []; first = true;
   if (!u) { resetAuth(); if (msgUn) { msgUn(); msgUn = null; } other = null; if (call) endCall(false); me = null; $("app").classList.add("hidden"); $("chat").classList.add("hidden"); $("auth").classList.remove("hidden"); return; }
-  me = u.uid; myName = regName || me;
-  $("auth").classList.add("hidden"); $("app").classList.remove("hidden"); $("h-me").textContent = myName;
-  try { const d = await db.doc("users/" + me).get(); if (d.exists) { myName = d.data().name; $("h-me").textContent = myName; } else { myName = regName || ("+" + me); await db.doc("users/" + me).set({ name:myName, uid:me }); $("h-me").textContent = myName; } } catch (_) {}
+  me = u.uid; myName = regName || ("+" + me); asked = {}; photos = {}; names = {};
+  const pic = regPhoto;   // resetAuth'tan önce seçilen fotoğraf
+  $("auth").classList.add("hidden"); $("app").classList.remove("hidden"); $("h-me").textContent = myName; paintMe();
+  try {
+    const ref = db.doc("users/" + me), d = await ref.get();
+    if (d.exists) { myName = d.data().name || myName; photos[me] = pic || d.data().photo || ""; if (pic) await ref.set({ photo:pic }, { merge:true }); }
+    else { photos[me] = pic; await ref.set(pic ? { name:myName, uid:me, photo:pic } : { name:myName, uid:me }); }
+    $("h-me").textContent = myName; paintMe();
+  } catch (e) { toast("Profil kaydedilemedi: " + (e.code || e.message), true); }
   unsubs.push(db.collection("chats").where("members", "array-contains", me).onSnapshot(s => {
     s.docChanges().forEach(ch => { const d = ch.doc.data();
       if (!first && ch.type !== "removed" && d.lastFrom !== me && other !== ch.doc.id.split("_").find(x => x !== me) && !ch.doc.metadata.hasPendingWrites) { beep([880], .15, .05); toast("💬 " + ((d.names && d.names[d.lastFrom]) || d.lastFrom) + ": " + d.last.slice(0, 40)); } });
     first = false; chats = {}; s.forEach(d => chats[d.id] = d.data()); renderList();
+    Object.values(chats).forEach(c => loadUser(c.members.find(x => x !== me)));
+    if (msgDead && other && chats[cid(me, other)] && !s.metadata.hasPendingWrites) listenMsgs(cid(me, other));
   }, e => toast("Sohbetler okunamıyor: " + (e.code || e.message), true)));
   unsubs.push(db.collection("calls").where("to", "==", me).where("status", "==", "ringing").onSnapshot(s => s.docChanges().forEach(ch => {
     const d = ch.doc.data(); if (ch.type === "added" && Date.now() - d.at < 60000 && !call && !inc) incoming(ch.doc.id, d); }), e => toast("Arama dinlenemiyor: " + (e.code || e.message), true)));
@@ -160,16 +222,19 @@ auth.onAuthStateChanged(async u => {
 /* ---------- Sohbet listesi ---------- */
 function unreadOf(id, c) { return c.lastFrom !== me && c.lastTs > (readMap[id] || 0); }
 function renderList() {
-  const ids = Object.keys(chats).sort((a, b) => chats[b].lastTs - chats[a].lastTs);
-  $("list").innerHTML = ids.length ? ids.map(id => { const c = chats[id], o = c.members.find(x => x !== me), nm = (c.names && c.names[o]) || o;
-    return `<div class="th" data-a="open" data-n="${esc(o)}"><div class="av">${esc(ini(nm))}</div><div class="grow"><b>${esc(nm)}</b><div class="sub">${c.lastFrom === me ? "✓ " : ""}${esc(c.last)}</div></div>
-    <div style="text-align:right"><small>${hm(c.lastTs)}</small>${unreadOf(id, c) ? `<div><span class="bd">●</span></div>` : ""}</div></div>`; }).join("")
-    : `<p style="text-align:center;color:#8696a0;padding:2rem">Henüz sohbet yok.<br>Sağ alttaki ＋ ile aile üyesinin numarasını yazın.</p>`;
+  const q = $("q").value.trim().toLocaleLowerCase("tr-TR");
+  const rows = Object.keys(chats).sort((a, b) => chats[b].lastTs - chats[a].lastTs).map(id => { const c = chats[id], o = c.members.find(x => x !== me); return { id, c, o, nm:names[o] || (c.names && c.names[o]) || o }; });
+  const shown = rows.filter(r => !q || r.nm.toLocaleLowerCase("tr-TR").includes(q) || r.o.includes(q));
+  const day = t => new Date(t).toDateString() === new Date().toDateString() ? hm(t) : new Date(t).toLocaleDateString("tr-TR", { day:"numeric", month:"short" });
+  $("list").innerHTML = shown.length ? shown.map(({ id, c, o, nm }) => `<div class="th" data-a="open" data-n="${esc(o)}"><div class="av">${face(o, nm)}</div><div class="grow"><b>${esc(nm)}</b><div class="sub">${c.lastFrom === me ? "✓ " : ""}${esc(c.last)}</div></div>
+    <div style="text-align:right"><small>${day(c.lastTs)}</small>${unreadOf(id, c) ? `<div><span class="bd">Yeni</span></div>` : ""}</div></div>`).join("")
+    : rows.length ? `<div class="empty">Sonuç bulunamadı.</div>`
+    : `<div class="empty"><span>👨‍👩‍👧‍👦</span>Henüz sohbet yok.<br>“Yeni sohbet” ile aile üyesinin numarasını yazın.</div>`;
 }
 async function newChat() {
   const n = norm(prompt("Kişinin telefon numarası:") || ""); if (!n) return;
   if (n === me) return toast("Kendi numaranız bu.", true);
-  try { const d = await db.doc("users/" + n).get(); if (!d.exists) return toast("Bu numara henüz uygulamaya girmemiş. Ona linki gönderin.", true); names[n] = d.data().name; }
+  try { const d = await db.doc("users/" + n).get(); if (!d.exists) return toast("Bu numara henüz uygulamaya girmemiş. Ona linki gönderin.", true); names[n] = d.data().name; photos[n] = d.data().photo || ""; }
   catch (_) { return toast("Kişi aranamadı. İnternet var mı?", true); }
   openChat(n);
 }
@@ -179,26 +244,56 @@ async function openChat(n) {
   other = n;
   if (!names[n]) { const c = chats[cid(me, n)]; names[n] = (c && c.names && c.names[n]) || n; try { const d = await db.doc("users/" + n).get(); if (d.exists) names[n] = d.data().name; } catch (_) {} }
   const id = cid(me, n);
-  $("c-name").textContent = names[n]; $("c-num").textContent = n; $("c-av").textContent = ini(names[n]); $("chat").classList.remove("hidden");
-  if (msgUn) msgUn();
+  $("c-name").textContent = names[n]; $("c-num").textContent = n; paintOther(); loadUser(n); $("chat").classList.remove("hidden");
+  $("msgs").innerHTML = "";
+  listenMsgs(id);
+}
+function listenMsgs(id) {
+  if (msgUn) msgUn(); msgDead = false;
   msgUn = db.collection("chats/" + id + "/messages").orderBy("at", "desc").limit(200).onSnapshot({ includeMetadataChanges:true }, s => {
     $("msgs").innerHTML = s.docs.slice().reverse().map(d => { const m = d.data(), mine = m.from === me;
       if (m.sys) return `<div class="sy">${esc(m.text)}</div>`;
       return `<div class="bub ${mine ? "me" : "ot"}">${esc(m.text)}<div class="tm">${hm(m.at)}${mine ? (d.metadata.hasPendingWrites ? " ⏳" : " ✓") : ""}</div></div>`; }).join("");
     $("msgs").scrollTop = $("msgs").scrollHeight; readMap[id] = Date.now(); saveRead(); renderList();
-  }, () => {});
+  }, () => { msgDead = true; });   // yeni sohbette ilk mesajdan sonra tekrar dinlenir
 }
 function write(text, sys) {
   const id = cid(me, other), at = Date.now(), b = db.batch();
-  b.set(db.doc("chats/" + id), { members:[me, other], names:{ [me]:myName, [other]:names[other] || other }, last:text, lastFrom:me, lastTs:at }, { merge:true });
+  // Kayıtlı üye sırası korunmalı; ters sırayla yazmak "permission-denied" veriyordu.
+  const members = chats[id] ? chats[id].members : [me, other].sort();
+  b.set(db.doc("chats/" + id), { members, names:{ [me]:myName, [other]:names[other] || other }, last:text, lastFrom:me, lastTs:at }, { merge:true });
   b.set(db.collection("chats/" + id + "/messages").doc(), sys ? { from:me, text, at, sys:true } : { from:me, text, at });
-  b.commit().catch(e => toast("Gönderilemedi: " + (e.code || e.message), true));
+  const peer = other;
+  b.commit().then(() => { if (msgDead && other === peer) listenMsgs(id); }).catch(e => toast("Gönderilemedi: " + (e.code || e.message), true));
 }
 function send() { const t = $("m-in").value.trim(); if (!t || !other) return; $("m-in").value = ""; write(t.slice(0, 2000)); }
 function closeChat() { if (msgUn) msgUn(); msgUn = null; other = null; $("chat").classList.add("hidden"); renderList(); }
 
 /* ---------- Arama (WebRTC, sinyalleşme Firestore) ---------- */
-const mic = () => navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true }, video:false });
+const camOpts = facing => ({ facingMode:facing, width:{ ideal:640 }, height:{ ideal:480 } });
+const media = video => navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true }, video:video ? camOpts("user") : false });
+function showVideo(stream) {
+  $("callov").classList.add("vid");
+  ["rv", "lv", "k-cam", "k-flip"].forEach(i => $(i).classList.remove("hidden"));
+  $("lv").srcObject = stream; $("lv").play().catch(() => {}); $("k-cam").textContent = "📷 Kamera kapat";
+}
+function hideVideo() {
+  $("callov").classList.remove("vid");
+  ["rv", "lv", "k-cam", "k-flip"].forEach(i => $(i).classList.add("hidden"));
+  $("rv").srcObject = null; $("lv").srcObject = null;
+}
+async function flip() {
+  if (!call || !call.video || call.flipping) return; const c = call, old = c.stream.getVideoTracks()[0]; c.flipping = true;
+  const next = c.facing === "environment" ? "user" : "environment", was = old.enabled;
+  old.stop();   // bazı telefonlar iki kamerayı aynı anda açamaz
+  let t;
+  try { t = (await navigator.mediaDevices.getUserMedia({ video:camOpts(next) })).getVideoTracks()[0]; c.facing = next; }
+  catch (_) { toast("Kamera çevrilemedi.", true); try { t = (await navigator.mediaDevices.getUserMedia({ video:camOpts(c.facing || "user") })).getVideoTracks()[0]; } catch (e) {} }
+  c.flipping = false; if (!t) return; if (call !== c) return t.stop();
+  t.enabled = was; c.stream.removeTrack(old); c.stream.addTrack(t);
+  const snd = c.pc.getSenders().find(x => x.track && x.track.kind === "video"); if (snd) await snd.replaceTrack(t).catch(() => {});
+  $("lv").srcObject = c.stream;
+}
 async function setRemote(pc, desc) { await pc.setRemoteDescription(desc); (pc._q || []).forEach(c => pc.addIceCandidate(c).catch(() => {})); pc._q = []; }
 function addCand(pc, c) { if (pc.remoteDescription) pc.addIceCandidate(c).catch(() => {}); else (pc._q = pc._q || []).push(c); }
 function connected() {
@@ -206,7 +301,7 @@ function connected() {
   clearTimeout(call.to); clearTimeout(call.ct); ring(false); call.start = Date.now(); $("k-st").textContent = "Görüşmede";
   call.tm = setInterval(() => { const s = Math.floor((Date.now() - call.start) / 1000); $("k-time").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 500);
 }
-function ctimeout() { return setTimeout(() => { if (call && !call.start) { toast("Ses yolu kurulamadı (farklı ağlar olabilir).", true); endCall(true); } }, 20000); }
+function ctimeout() { return setTimeout(() => { if (call && !call.start) { toast("Bağlantı kurulamadı (farklı ağlar olabilir).", true); endCall(true); } }, 20000); }
 let dbgT = null, an = null;
 function stopDiag() { clearInterval(dbgT); dbgT = null; an = null; $("k-dbg").textContent = ""; }
 function startDiag() {
@@ -223,6 +318,7 @@ function mkpc(stream, ref, side) {
   const pc = new RTCPeerConnection({ iceServers:ICE });
   stream.getTracks().forEach(t => pc.addTrack(t, stream));
   pc.ontrack = e => { const rs = e.streams[0] || new MediaStream([e.track]); const a = $("remote"); a.srcObject = rs; a.muted = false; a.volume = spkLow ? .35 : 1;
+    $("rv").srcObject = rs; $("rv").play().catch(() => {});
     a.play().catch(() => { toast("Sesi açmak için ekrana dokunun.", true); document.addEventListener("pointerdown", () => a.play(), { once:true }); }); };
   pc.onicecandidate = e => { if (e.candidate) ref.collection(side + "C").add(e.candidate.toJSON()).catch(() => {}); };
   pc.oniceconnectionstatechange = () => { const st = pc.iceConnectionState;
@@ -230,17 +326,21 @@ function mkpc(stream, ref, side) {
     else if (st === "failed") { toast("Bağlantı kurulamadı (ağ engeli).", true); endCall(true); } };
   return pc;
 }
-function showCall(n, st) { $("callov").classList.remove("hidden"); $("k-name").textContent = names[n] || n; $("k-av").textContent = ini(names[n] || n); $("k-st").textContent = st; $("k-time").textContent = "00:00"; $("k-mute").textContent = "🎙️ Sessiz"; }
-async function dialOut() {
+function showCall(n, st) { $("callov").classList.remove("hidden"); $("k-name").textContent = names[n] || n; $("k-av").innerHTML = face(n, names[n] || n); $("k-st").textContent = st; $("k-time").textContent = "00:00"; $("k-mute").textContent = "🎙️ Sessiz"; }
+async function dialOut(video) {
   unlock(); if (call || !other) return; const n = other;
   if (!navigator.onLine) return toast("İnternet yok.", true);
-  let stream; try { stream = await mic(); } catch (_) { return toast("Mikrofon izni verilmedi (HTTPS gerekir).", true); }
-  const ref = db.collection("calls").doc(); call = { ref, stream, dir:"out", num:n, un:[] };
-  showCall(n, "Çalıyor…"); ring(true, false);
+  let stream; try { stream = await media(video); } catch (_) { return toast(video ? "Kamera veya mikrofon izni verilmedi." : "Mikrofon izni verilmedi (HTTPS gerekir).", true); }
+  if (call) return stream.getTracks().forEach(t => t.stop());
+  const ref = db.collection("calls").doc(); call = { ref, stream, video, dir:"out", num:n, un:[] };
+  showCall(n, "Çalıyor…"); if (video) showVideo(stream); ring(true, false);
   const pc = call.pc = mkpc(stream, ref, "caller"); startDiag();
   try {
-    const o = await pc.createOffer(); await pc.setLocalDescription(o);
-    await ref.set({ from:me, to:n, fromName:myName, status:"ringing", at:Date.now(), offer:{ type:o.type, sdp:o.sdp } });
+    const o = await pc.createOffer();
+    // Önce arama belgesi yazılır: kurallar, belge yokken ağ adaylarını reddediyor.
+    await ref.set({ from:me, to:n, fromName:myName, video, status:"ringing", at:Date.now(), offer:{ type:o.type, sdp:o.sdp } });
+    if (!call || call.ref !== ref) return ref.update({ status:"ended" }).catch(() => {});
+    await pc.setLocalDescription(o);
   } catch (e) { toast("Arama başlatılamadı: " + (e.code || e.message), true); return endCall(false); }
   call.un.push(ref.onSnapshot(s => { const d = s.data(); if (!d || !call || call.ref !== ref) return;
     if (d.answer && !call.got) { call.got = true; clearTimeout(call.to); ring(false); $("k-st").textContent = "Bağlanıyor…"; call.ct = ctimeout(); setRemote(pc, d.answer).catch(e => toast("Cevap işlenemedi: " + (e.message || e), true)); }
@@ -250,14 +350,14 @@ async function dialOut() {
 }
 function incoming(id, d) {
   inc = { id, d, un:null }; names[d.from] = names[d.from] || d.fromName || d.from;
-  $("i-name").textContent = names[d.from]; $("incov").classList.remove("hidden"); ring(true, true); if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+  $("i-name").textContent = names[d.from]; $("i-av").innerHTML = face(d.from, names[d.from]); $("i-kind").textContent = d.video ? "GELEN GÖRÜNTÜLÜ ARAMA" : "GELEN SESLİ ARAMA"; $("incov").classList.remove("hidden"); ring(true, true); if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
   inc.un = db.collection("calls").doc(id).onSnapshot(s => { const x = s.data(); if (inc && inc.id === id && x && x.status !== "ringing" && !call) dropInc(); });
 }
 function dropInc() { ring(false); if (inc && inc.un) inc.un(); inc = null; $("incov").classList.add("hidden"); }
 async function accept() {
   unlock(); if (!inc) return; const { id, d } = inc; dropInc();
-  let stream; try { stream = await mic(); } catch (_) { toast("Mikrofon izni verilmedi.", true); db.collection("calls").doc(id).update({ status:"rejected" }).catch(() => {}); return; }
-  const ref = db.collection("calls").doc(id); call = { ref, stream, dir:"in", num:d.from, un:[] }; showCall(d.from, "Bağlanıyor…");
+  let stream; try { stream = await media(!!d.video); } catch (_) { toast(d.video ? "Kamera veya mikrofon izni verilmedi." : "Mikrofon izni verilmedi.", true); db.collection("calls").doc(id).update({ status:"rejected" }).catch(() => {}); return; }
+  const ref = db.collection("calls").doc(id); call = { ref, stream, video:!!d.video, dir:"in", num:d.from, un:[] }; showCall(d.from, "Bağlanıyor…"); if (d.video) showVideo(stream);
   const pc = call.pc = mkpc(stream, ref, "callee"); startDiag(); call.ct = ctimeout();
   try { await setRemote(pc, d.offer); const a = await pc.createAnswer(); await pc.setLocalDescription(a); await ref.update({ answer:{ type:a.type, sdp:a.sdp }, status:"active" }); }
   catch (e) { toast("Cevaplanamadı: " + (e.code || e.message), true); return endCall(true); }
@@ -269,10 +369,10 @@ function endCall(notify, status) {
   clearTimeout(c.to); clearTimeout(c.ct); clearInterval(c.tm); ring(false); stopDiag(); c.un.forEach(f => f());
   try { c.stream.getTracks().forEach(t => t.stop()); } catch (_) {} try { c.pc.close(); } catch (_) {}
   if (notify) c.ref.update({ status:"ended" }).catch(() => {});
-  $("remote").srcObject = null; $("callov").classList.add("hidden");
+  $("remote").srcObject = null; hideVideo(); $("callov").classList.add("hidden");
   if (c.dir === "out" && other === c.num) {
     const s = c.start ? Math.floor((Date.now() - c.start) / 1000) : 0;
-    write(c.start ? "📞 Sesli arama · " + Math.floor(s / 60) + " dk " + s % 60 + " sn" : "📞 Cevapsız arama", true);
+    write(c.start ? (c.video ? "📹 Görüntülü arama · " : "📞 Sesli arama · ") + Math.floor(s / 60) + " dk " + s % 60 + " sn" : "📞 Cevapsız arama", true);
   }
 }
 function reject() { if (!inc) return; const id = inc.id; dropInc(); db.collection("calls").doc(id).update({ status:"rejected" }).catch(() => {}); }
@@ -282,7 +382,8 @@ const A = {
   go,
   mode: resetAuth,
   logout: () => { if (confirm("Çıkış yapılsın mı?")) auth.signOut(); },
-  new: newChat, open: t => openChat(t.dataset.n), back: closeChat, send, dial: dialOut, acc: accept, rej: reject, hang: () => endCall(true),
+  new: newChat, open: t => openChat(t.dataset.n), back: closeChat, send, dial: () => dialOut(false), vdial: () => dialOut(true), flip, acc: accept, rej: reject, hang: () => endCall(true),
+  cam: () => { if (!call) return; const t = call.stream.getVideoTracks()[0]; if (!t) return; t.enabled = !t.enabled; $("k-cam").textContent = t.enabled ? "📷 Kamera kapat" : "📷 Kamera aç"; },
   mute: () => { if (!call) return; const t = call.stream.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; $("k-mute").textContent = t.enabled ? "🎙️ Sessiz" : "🔇 Sesi aç"; },
   spk: () => { spkLow = !spkLow; $("remote").volume = spkLow ? .35 : 1; $("k-spk").textContent = spkLow ? "🔉 Kısık" : "🔊 Hoparlör"; }
 };
