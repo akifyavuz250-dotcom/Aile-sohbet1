@@ -2,11 +2,8 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<meta name="theme-color" content="#202c33">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b141a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,88 +11,39 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script src="firebase-config.js"></script>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100dvh;margin:0;overflow:hidden;background:#0b141a;color:#e9edef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:15px}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:#0b141a;color:#e9edef;font-family:system-ui,-apple-system,sans-serif;font-size:15px;overscroll-behavior:none}
 .hidden{display:none!important}
-button{font:inherit;cursor:pointer;border:0;border-radius:.75rem;padding:.6rem .95rem;font-weight:600;background:#202c33;color:#e9edef;transition:opacity .15s}
-button:active{opacity:.75}
-button.g{background:#00a884;color:#06201a;font-weight:700}
-button.r{background:#e11d48;color:#fff;font-weight:700}
-input,textarea{width:100%;font:inherit;background:#2a3942;border:1px solid #374852;border-radius:.75rem;padding:.65rem .85rem;color:#e9edef;outline:none}
-input:focus,textarea:focus{border-color:#00a884}
-small{color:#8696a0;font-size:.78rem}
-
-.screen{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);background:#0b141a}
-header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;gap:.6rem;justify-content:space-between;flex:none}
+button{font:inherit;cursor:pointer;border:0;border-radius:.75rem;padding:.65rem 1rem;font-weight:700;background:#202c33;color:#e9edef}
+button.g{background:#00a884;color:#06201a}button.r{background:#e11d48;color:#fff}
+input{width:100%;font:inherit;background:#202c33;border:1px solid #2a3942;border-radius:.75rem;padding:.7rem .85rem;color:#fff;outline:none}
+input:focus{border-color:#00a884}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+header{background:#202c33;padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem;justify-content:space-between}
+header b{font-size:1.05rem}
+.center{margin:auto;width:100%;max-width:22rem;padding:1.2rem;display:flex;flex-direction:column;gap:.7rem}
 .row{display:flex;gap:.5rem;align-items:center}
-.grow{flex:1;min-width:0}
-.center{margin:auto;width:100%;max-width:23rem;padding:1.2rem;display:flex;flex-direction:column;gap:.75rem}
-
-.av{width:2.9rem;height:2.9rem;border-radius:50%;background:#00a884;color:#06201a;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none;overflow:hidden;position:relative}
-.av img{width:100%;height:100%;object-fit:cover}
-.pick{width:6rem;height:6rem;font-size:2rem;align-self:center;cursor:pointer;border:2px dashed #00a884;background:#202c33;color:#e9edef}
-.bd{background:#00a884;color:#06201a;border-radius:99px;font-size:.7rem;font-weight:800;padding:.12rem .48rem;display:inline-block}
-.online-dot{color:#00a884;font-weight:600}
-
-.tabs{background:#202c33;display:flex;border-bottom:1px solid #2a3942;flex:none}
-.tab{flex:1;background:transparent;border-radius:0;padding:.65rem .3rem;color:#8696a0;font-size:.86rem;font-weight:700;border-bottom:3px solid transparent}
-.tab.act{color:#00a884;border-bottom-color:#00a884}
-
-.srch{padding:.55rem .8rem;background:#0b141a;flex:none}
-.srch input{border-radius:99px;background:#202c33;border:0;padding:.55rem 1rem}
-.pane{flex:1;overflow-y:auto;padding:0 .5rem 5.5rem}
-.th{display:flex;gap:.75rem;padding:.7rem .6rem;border-bottom:1px solid #182229;align-items:center;cursor:pointer;border-radius:.6rem}
-.th:active{background:#182229}
-.th b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.98rem}
-.sub{color:#8696a0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.empty{text-align:center;color:#8696a0;padding:3rem 1rem;line-height:1.5}.empty span{display:block;font-size:2.8rem;margin-bottom:.4rem}
-.fab{position:fixed;right:1rem;bottom:calc(1.1rem + env(safe-area-inset-bottom));border-radius:1rem;padding:.85rem 1.15rem;font-size:.95rem;box-shadow:0 4px 14px rgba(0,0,0,.45);z-index:10}
-
-#msgs{flex:1;overflow-y:auto;padding:.7rem .75rem;display:flex;flex-direction:column;gap:.35rem;background:#0b141a}
-.bub{max-width:82%;padding:.45rem .65rem;border-radius:.75rem;word-break:break-word;white-space:pre-wrap;position:relative;font-size:.94rem;line-height:1.38}
-.me{align-self:flex-end;background:#005c4b;border-top-right-radius:.15rem}
-.ot{align-self:flex-start;background:#202c33;border-top-left-radius:.15rem}
-.sy{align-self:center;background:#182229;color:#8696a0;font-size:.76rem;border-radius:.6rem;padding:.28rem .75rem;margin:.2rem 0}
-.qt{background:rgba(0,0,0,.25);border-left:3px solid #00a884;padding:.25rem .5rem;border-radius:.35rem;font-size:.78rem;color:#aebac1;margin-bottom:.3rem}
-.bub img.cimg{max-width:100%;max-height:15rem;border-radius:.5rem;display:block;margin-bottom:.25rem}
-.bub audio{max-width:13.5rem;height:2.1rem;margin-top:.2rem}
-.tm{font-size:.64rem;color:#aebac1;text-align:right;margin-top:.15rem;display:flex;align-items:center;justify-content:flex-end;gap:.25rem}
-.tick-read{color:#53bdeb;font-weight:800}
-.react-badge{position:absolute;bottom:-.65rem;right:.4rem;background:#202c33;border:1px solid #2a3942;border-radius:99px;padding:0 .35rem;font-size:.75rem}
-.has-react{margin-bottom:.65rem}
-
-#reply-bar{background:#182229;padding:.45rem .8rem;display:flex;align-items:center;justify-content:space-between;border-left:4px solid #00a884;font-size:.82rem}
-#emoji-bar{background:#202c33;padding:.45rem .6rem;display:flex;gap:.4rem;overflow-x:auto;border-top:1px solid #2a3942}
-#emoji-bar button{padding:.35rem .5rem;font-size:1.25rem;background:transparent}
-.bar{background:#202c33;padding:.45rem .5rem;display:flex;gap:.4rem;align-items:center;flex:none}
-.bar input{border-radius:99px;padding:.6rem .9rem}
-.icon-btn{padding:.55rem .65rem;border-radius:50%;background:transparent;font-size:1.15rem}
-
-#ctx-menu{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:80;display:flex;align-items:center;justify-content:center;padding:1rem}
-.ctx-card{background:#202c33;border-radius:1rem;padding:.8rem;width:100%;max-width:19rem;display:flex;flex-direction:column;gap:.45rem}
-.ctx-reacts{display:flex;justify-content:space-around;padding-bottom:.4rem;border-bottom:1px solid #2a3942}
-.ctx-reacts button{font-size:1.4rem;padding:.3rem;background:transparent}
-
-.ov{position:fixed;inset:0;background:rgba(11,20,26,.96);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center;padding:1rem}
-#rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;z-index:1}
-#lv{position:absolute;right:.8rem;top:calc(.8rem + env(safe-area-inset-top));width:28%;max-width:8.5rem;aspect-ratio:3/4;object-fit:cover;border-radius:.85rem;background:#202c33;border:2px solid #00a884;z-index:3;transform:scaleX(-1)}
-#callov.vid{justify-content:flex-end;padding-bottom:calc(2.5rem + env(safe-area-inset-bottom));text-shadow:0 1px 6px #000}
-#callov.vid>*{position:relative;z-index:2}#callov.vid>video{position:absolute;z-index:1}
-#callov.vid #k-av,#callov.vid #k-dbg{display:none}
-.call-ctrls{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;background:rgba(32,44,51,.85);padding:.7rem;border-radius:1.2rem;backdrop-filter:blur(6px)}
-
-.card{background:#202c33;border-radius:.9rem;padding:.9rem;margin-bottom:.65rem;display:flex;flex-direction:column;gap:.6rem}
-#off{background:#b45309;color:#fff;text-align:center;font-size:.78rem;padding:.3rem;flex:none}
-#inapp{background:#1d4ed8;color:#fff;text-align:center;font-size:.78rem;padding:.35rem;flex:none}
+#list{flex:1;overflow-y:auto}
+.th{display:flex;gap:.8rem;padding:.8rem 1rem;border-bottom:1px solid #1a252c;align-items:center}
+.av{width:2.8rem;height:2.8rem;border-radius:50%;background:#00a884;color:#06201a;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.grow{flex:1;min-width:0}.sub{color:#8696a0;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd{background:#00a884;color:#06201a;border-radius:99px;font-size:.7rem;font-weight:800;padding:.1rem .5rem}
+#msgs{flex:1;overflow-y:auto;padding:.7rem;display:flex;flex-direction:column;gap:.3rem;background:#0b141a}
+.bub{max-width:80%;padding:.4rem .65rem;border-radius:.8rem;word-break:break-word;white-space:pre-wrap}
+.me{align-self:flex-end;background:#005c4b;border-bottom-right-radius:.2rem}
+.ot{align-self:flex-start;background:#202c33;border-bottom-left-radius:.2rem}
+.sy{align-self:center;background:#182229;color:#8696a0;font-size:.78rem;border-radius:.6rem;padding:.25rem .7rem}
+.tm{font-size:.62rem;color:#8696a0;text-align:right;margin-top:.1rem}
+.bar{background:#202c33;padding:.5rem;display:flex;gap:.5rem}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center}
+#off{background:#b45309;color:#fff;text-align:center;font-size:.78rem;padding:.25rem}
 #toasts{position:fixed;top:4rem;inset-inline:1rem;z-index:99;display:flex;flex-direction:column;gap:.4rem;align-items:center;pointer-events:none}
-.t{background:#202c33;border:1px solid #00a884;border-radius:.8rem;padding:.6rem .95rem;font-size:.84rem;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.t{background:#202c33;border:1px solid #2a3942;border-radius:.8rem;padding:.6rem .9rem;font-size:.82rem;font-weight:700}
 .t.e{border-color:#e11d48}
-#qrcode{background:#fff;padding:16px;border-radius:12px;align-self:center;display:none}
-#qr-reader{width:100%;border-radius:12px;overflow:hidden;display:none}
+.fab{position:fixed;right:1.1rem;bottom:calc(1.1rem + env(safe-area-inset-bottom));width:3.5rem;height:3.5rem;border-radius:50%;font-size:1.4rem;padding:0}
+small{color:#8696a0}
 </style>
 </head>
 <body>
@@ -104,1293 +52,252 @@ header{background:#202c33;padding:.65rem .9rem;display:flex;align-items:center;g
 
 <div id="setup" class="screen hidden"><div class="center">
   <h2>Kurulum gerekli</h2>
-  <p>Önce <b>firebase-config.js</b> dosyasına Firebase ayarlarınızı eklemelisiniz.</p>
+  <p>Önce <b>firebase-config.js</b> dosyasına Firebase ayarlarınızı yapıştırmalısınız. KURULUM adımlarına bakın.</p>
 </div></div>
 
-<!-- AUTH SCREEN -->
-<div id="auth" class="screen hidden" style="overflow-y:auto"><div class="center">
-  <h1 style="margin:0;text-align:center;color:#00a884">💬 Aile Sohbet</h1>
+<div id="auth" class="screen hidden"><div class="center">
+  <h1 style="margin:0;text-align:center">💬 Aile Sohbet</h1>
   <small style="text-align:center">Telefon numaranıza SMS ile gelen kodla giriş yapın.</small>
   <input id="a-num" type="tel" inputmode="tel" placeholder="Telefon (örn. 0555 123 45 67)" maxlength="20" autocomplete="tel">
   <input id="a-code" class="hidden" inputmode="numeric" placeholder="SMS ile gelen 6 haneli kod" maxlength="6" autocomplete="one-time-code">
-  <label id="a-pick" class="av pick hidden" for="a-photo">📷</label>
-  <small id="a-hint" class="hidden" style="text-align:center">Profil fotoğrafı seç (isteğe bağlı)</small>
-  <input id="a-photo" type="file" accept="image/*" class="hidden">
-  <input id="a-name" class="hidden" placeholder="Adınız (örn. Akif, Anne, Baba)" maxlength="30">
+  <input id="a-name" class="hidden" placeholder="Adınız (yeni hesapsa)" maxlength="30">
   <button class="g" data-a="go" id="a-go">Kod gönder</button>
   <button data-a="mode" id="a-mode" class="hidden">Numarayı değiştir</button>
-  <button data-a="openLan" style="margin-top:.5rem;font-size:.82rem">📡 İnternetsiz Yerel Ağ (LAN) Sohbeti</button>
 </div></div>
 
-<!-- MAIN WHATSAPP HOME SCREEN -->
 <div id="app" class="screen hidden">
-  <div id="off" class="hidden">İnternet yok. Eski mesajları okuyabilir veya <b>📡 LAN</b> modunu kullanabilirsiniz.</div>
-  <div id="inapp" class="hidden">Uygulama içi tarayıcıda kamera çalışmayabilir. Sağ üstteki ⋮ menüsünden Chrome/Safari'de açın.</div>
-  <header>
-    <div class="row grow">
-      <label class="av" id="me-av" for="me-photo" style="width:2.5rem;height:2.5rem;cursor:pointer" title="Fotoğrafı değiştir"></label>
-      <div class="grow">
-        <b id="h-me" style="font-size:1.05rem;color:#e9edef">Aile Sohbet</b><br>
-        <small id="h-about">Çevrimiçi</small>
-      </div>
-    </div>
-    <div class="row">
-      <button class="icon-btn" data-a="openLan" title="İnternetsiz LAN Sohbet">📡</button>
-      <button class="icon-btn" data-a="openSettings" title="Ayarlar & TURN">⚙️</button>
-      <button data-a="logout" style="padding:.35rem .6rem;font-size:.75rem">Çıkış</button>
-    </div>
-  </header>
-  <input id="me-photo" type="file" accept="image/*" class="hidden">
-
-  <div class="tabs">
-    <button class="tab act" data-a="tab" data-t="chats">Sohbetler</button>
-    <button class="tab" data-a="tab" data-t="status">Durum</button>
-    <button class="tab" data-a="tab" data-t="calls">Aramalar</button>
-    <button class="tab" data-a="tab" data-t="family">Aile Panosu</button>
-  </div>
-
-  <!-- TAB 1: SOHBETLER -->
-  <div id="pane-chats" style="display:flex;flex-direction:column;flex:1;min-height:0">
-    <div class="srch"><input id="q" type="search" placeholder="🔍 Sohbet veya kişi ara" autocomplete="off"></div>
-    <div id="list" class="pane"></div>
-    <button class="g fab" data-a="new">💬 Yeni sohbet</button>
-  </div>
-
-  <!-- TAB 2: DURUM (24 SAAT) -->
-  <div id="pane-status" class="pane hidden" style="padding-top:.7rem">
-    <div class="card">
-      <b>Durumum (24 saat görünür)</b>
-      <div class="row">
-        <input id="st-in" placeholder="Bugün ne yapıyorsun? (örn. Okuldayım, Antrenmandayım)" maxlength="120">
-        <label class="av" for="st-photo" style="width:2.6rem;height:2.6rem;cursor:pointer;border-radius:.75rem" title="Fotoğraflı Durum">📷</label>
-        <input id="st-photo" type="file" accept="image/*" class="hidden">
-        <button class="g" data-a="postStatus">Paylaş</button>
-      </div>
-    </div>
-    <div id="status-list"></div>
-  </div>
-
-  <!-- TAB 3: ARAMALAR -->
-  <div id="pane-calls" class="pane hidden" style="padding-top:.7rem">
-    <div id="calls-list"></div>
-  </div>
-
-  <!-- TAB 4: AİLE PANOSU -->
-  <div id="pane-family" class="pane hidden" style="padding-top:.7rem">
-    <div class="card">
-      <b>📡 İnternetsiz Yerel Ağ (LAN) Sohbeti</b>
-      <small>Evdeki internet kesildiğinde aynı Wi-Fi modemine bağlıyken QR kod okutarak internetsiz yazışın.</small>
-      <button class="g" data-a="openLan">İnternetsiz LAN Modunu Aç</button>
-    </div>
-    <div class="card">
-      <b>📍 Hızlı Aile Bildirimleri</b>
-      <small>Açık olan son sohbete veya seçeceğiniz kişiye tek tuşla güvenli bildirim gönderir.</small>
-      <div class="row" style="flex-wrap:wrap">
-        <button class="g" data-a="quickAlert" data-msg="🏠 Eve sağ salim vardım!">🏠 Eve Vardım</button>
-        <button data-a="quickAlert" data-msg="📍 Konumum: https://maps.google.com/?q=" data-gps="1">📍 Konum At</button>
-        <button class="r" data-a="quickAlert" data-msg="🔔 ACİL AİLE ÇAĞRISI: Lütfen hemen mesajlara bak!">🔔 Aile Zili</button>
-      </div>
-    </div>
-    <div class="card">
-      <b>🛒 Ortak İhtiyaç / Alışveriş Notu</b>
-      <div class="row">
-        <input id="shop-in" placeholder="Alınacak bir şey yazın (örn. Ekmek, Süt)">
-        <button class="g" data-a="addShop">Ekle</button>
-      </div>
-      <div id="shop-list" style="display:flex;flex-direction:column;gap:.4rem"></div>
-    </div>
-  </div>
+  <div id="off" class="hidden">İnternet yok. Yazdığınız mesajlar sıraya alınır, bağlanınca gönderilir.</div>
+  <header><b id="h-me">Aile Sohbet</b><button data-a="logout" style="padding:.4rem .7rem;font-size:.75rem">Çıkış</button></header>
+  <div id="list"></div>
+  <button class="g fab" data-a="new">＋</button>
 </div>
 
-<!-- CHAT SCREEN -->
-<div id="chat" class="screen hidden" style="z-index:20">
-  <header>
-    <div class="row grow">
-      <button data-a="back" style="padding:.35rem .65rem;background:transparent;font-size:1.2rem">←</button>
-      <div class="av" id="c-av" style="width:2.4rem;height:2.4rem"></div>
-      <div class="grow">
-        <b id="c-name"></b><br>
-        <small id="c-sub"></small>
-      </div>
-    </div>
-    <div class="row">
-      <button class="icon-btn" data-a="vdial" aria-label="Görüntülü arama" title="Görüntülü Arama">📹</button>
-      <button class="icon-btn" data-a="dial" aria-label="Sesli arama" title="Sesli Arama">📞</button>
-    </div>
-  </header>
-
+<div id="chat" class="screen hidden" style="z-index:20;background:#0b141a">
+  <header><div class="row"><button data-a="back" style="padding:.4rem .7rem">←</button><div class="av" id="c-av" style="width:2.2rem;height:2.2rem"></div><div><b id="c-name"></b><br><small id="c-num"></small></div></div>
+  <button class="g" data-a="dial">📞</button></header>
   <div id="msgs"></div>
-
-  <div id="reply-bar" class="hidden">
-    <div class="grow"><b style="color:#00a884;font-size:.75rem" id="reply-who"></b><div class="sub" id="reply-txt"></div></div>
-    <button data-a="cancelReply" style="padding:.2rem .5rem;background:transparent">✕</button>
-  </div>
-
-  <div id="emoji-bar" class="hidden">
-    <button data-a="insEmoji">😀</button><button data-a="insEmoji">😂</button><button data-a="insEmoji">❤️</button>
-    <button data-a="insEmoji">👍</button><button data-a="insEmoji">🙏</button><button data-a="insEmoji">😭</button>
-    <button data-a="insEmoji">😮</button><button data-a="insEmoji">⚽</button><button data-a="insEmoji">🔥</button>
-    <button data-a="insEmoji">🎉</button>
-  </div>
-
-  <div class="bar">
-    <button class="icon-btn" data-a="toggleEmoji" title="Emoji">😊</button>
-    <label class="icon-btn" for="c-photo" style="cursor:pointer" title="Fotoğraf Gönder">📷</label>
-    <input id="c-photo" type="file" accept="image/*" class="hidden">
-    <input id="m-in" placeholder="Mesaj yazın" autocomplete="off">
-    <button class="icon-btn" id="mic-btn" data-a="toggleRec" title="Sesli Mesaj">🎙️</button>
-    <button class="g" data-a="send" style="border-radius:99px;padding:.55rem .95rem">➤</button>
-  </div>
+  <div class="bar"><input id="m-in" placeholder="Mesaj yazın" autocomplete="off"><button class="g" data-a="send">Gönder</button></div>
 </div>
 
-<!-- MESSAGE CONTEXT MENU -->
-<div id="ctx-menu" class="hidden" data-a="closeCtx">
-  <div class="ctx-card" onclick="event.stopPropagation()">
-    <div class="ctx-reacts">
-      <button data-a="react" data-e="❤️">❤️</button>
-      <button data-a="react" data-e="😂">😂</button>
-      <button data-a="react" data-e="😮">😮</button>
-      <button data-a="react" data-e="😢">😢</button>
-      <button data-a="react" data-e="🙏">🙏</button>
-      <button data-a="react" data-e="👍">👍</button>
-    </div>
-    <button data-a="doReply">↩️ Yanıtla</button>
-    <button data-a="doCopy">📋 Kopyala</button>
-    <button id="ctx-del" class="r" data-a="doDelete">🗑️ Mesajı Sil</button>
-  </div>
+<div id="callov" class="ov hidden" style="z-index:60;background:#0b141a">
+  <div class="av" id="k-av" style="width:5rem;height:5rem;font-size:2rem"></div>
+  <h2 id="k-name" style="margin:0"></h2><div id="k-st" style="color:#8696a0"></div><div id="k-time" style="font-size:2rem;font-weight:800">00:00</div>
+  <pre id="k-dbg" style="font-size:.72rem;color:#8696a0;margin:0;text-align:left;white-space:pre-wrap"></pre>
+  <div class="row"><button data-a="mute" id="k-mute">🎙️ Sessiz</button><button data-a="spk" id="k-spk">🔊 Hoparlör</button><button class="r" data-a="hang">📴 Kapat</button></div>
 </div>
-
-<!-- SETTINGS / TURN MODAL -->
-<div id="set-ov" class="ov hidden" style="z-index:65;overflow-y:auto">
-  <div class="card" style="width:100%;max-width:23rem;text-align:left">
-    <div class="row" style="justify-content:space-between"><b>⚙️ Profil & TURN Sunucu Ayarları</b><button data-a="closeSettings" style="padding:.2rem .5rem">✕</button></div>
-    <small>Görünen Adınız:</small>
-    <input id="set-name" maxlength="30">
-    <small>Hakkımda / Durum Notu:</small>
-    <input id="set-about" placeholder="Örn. Müsait, Okulda, İşte" maxlength="50">
-    <hr style="border:0;border-top:1px solid #2a3942;width:100%">
-    <b>🌐 Metered TURN Sunucusu (Mobil Veri Araması İçin)</b>
-    <small>Zyxel Wi-Fi ve Turkcell mobil veri arasında görüntülü aramanın kesintisiz bağlanması için Metered panelindeki bilgileri girin:</small>
-    <input id="turn-url" placeholder="TURN URL (örn. turn:a.relay.metered.ca:80)">
-    <input id="turn-user" placeholder="TURN Username">
-    <input id="turn-pass" placeholder="TURN Credential (Şifre)">
-    <button class="g" data-a="saveSettings">Kaydet</button>
-  </div>
-</div>
-
-<!-- OFFLINE LAN QR CHAT MODAL -->
-<div id="lan-ov" class="screen hidden" style="z-index:75">
-  <header>
-    <b>📡 İnternetsiz Yerel Ağ (LAN)</b>
-    <button data-a="closeLan" style="padding:.35rem .7rem">Kapat</button>
-  </header>
-  <div id="lan-setup" class="pane" style="padding-top:.8rem">
-    <div class="card">
-      <small>İki telefon da aynı Wi-Fi modemine bağlı olmalıdır (internet kesik olabilir). Bir kişi <b>Oda Kur</b>, diğeri <b>Odaya Katıl</b> seçsin.</small>
-      <div class="row" id="lan-btns">
-        <button class="g grow" data-a="lanHost">1. Oda Kur (QR)</button>
-        <button class="grow" data-a="lanGuest">2. Odaya Katıl</button>
-      </div>
-    </div>
-    <div id="lan-step" class="card hidden">
-      <b id="lan-step-txt" style="color:#00a884;font-size:.9rem"></b>
-      <div id="qrcode"></div>
-      <div id="qr-reader"></div>
-      <button id="lan-scan-btn" class="hidden" data-a="lanScan">📷 Karşı QR Kodunu Oku</button>
-      <details>
-        <summary style="font-size:.8rem;color:#8696a0;cursor:pointer">Kamera açılmazsa kodu elle kopyala/yapıştır</summary>
-        <div style="margin-top:.5rem;display:flex;flex-direction:column;gap:.4rem">
-          <textarea id="lan-local" readonly rows="2"></textarea>
-          <button data-a="lanCopy">Kodu Kopyala</button>
-          <textarea id="lan-remote" rows="2" placeholder="Karşı telefonun kodunu buraya yapıştır..."></textarea>
-          <button class="g" data-a="lanApply">Kodu Onayla</button>
-        </div>
-      </details>
-    </div>
-  </div>
-  <div id="lan-chat" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0">
-    <div id="lan-msgs" style="flex:1;overflow-y:auto;padding:.7rem;display:flex;flex-direction:column;gap:.35rem"></div>
-    <div class="bar">
-      <input id="lan-in" placeholder="İnternetsiz mesaj yaz..." onkeydown="if(event.key==='Enter') document.querySelector('[data-a=lanSend]').click()">
-      <button class="g" data-a="lanSend">➤</button>
-    </div>
-  </div>
-</div>
-
-<!-- ACTIVE CALL OVERLAY -->
-<div id="callov" class="ov hidden">
-  <video id="rv" class="hidden" autoplay playsinline></video>
-  <video id="lv" class="hidden" autoplay playsinline muted></video>
-  <div class="av" id="k-av" style="width:5.5rem;height:5.5rem;font-size:2.2rem"></div>
-  <h2 id="k-name" style="margin:0"></h2>
-  <div id="k-st" style="color:#00a884;font-weight:600"></div>
-  <div id="k-time" style="font-size:1.8rem;font-weight:800">00:00</div>
-  <pre id="k-dbg" style="font-size:.7rem;color:#8696a0;margin:0;white-space:pre-wrap"></pre>
-  <div class="call-ctrls">
-    <button data-a="mute" id="k-mute">🎙️ Sessiz</button>
-    <button data-a="spk" id="k-spk">🔊 Hoparlör</button>
-    <button data-a="cam" id="k-cam" class="hidden">📷 Kamera</button>
-    <button data-a="flip" id="k-flip" class="hidden">🔄 Çevir</button>
-    <button class="r" data-a="hang">📴 Kapat</button>
-  </div>
-</div>
-
-<!-- INCOMING CALL OVERLAY -->
 <div id="incov" class="ov hidden" style="z-index:70">
-  <div class="av" id="i-av" style="width:5.5rem;height:5.5rem;font-size:2.2rem"></div>
-  <small id="i-kind" style="color:#00a884;font-weight:700;letter-spacing:.05em">GELEN ARAMA</small>
-  <h2 id="i-name" style="margin:0"></h2>
-  <div class="row" style="margin-top:1rem;gap:1.2rem">
-    <button class="r" data-a="rej" style="padding:.85rem 1.4rem;border-radius:99px">✖ Reddet</button>
-    <button class="g" data-a="acc" style="padding:.85rem 1.4rem;border-radius:99px">✔ Cevapla</button>
-  </div>
+  <small>GELEN ARAMA</small><h2 id="i-name" style="margin:0"></h2>
+  <div class="row"><button class="r" data-a="rej">Reddet</button><button class="g" data-a="acc">Cevapla</button></div>
 </div>
 
 <script>
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
-const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const cfg = window.FB_CONFIG;
 if (!cfg || !cfg.apiKey || cfg.apiKey === "BURAYA") { $("setup").classList.remove("hidden"); return; }
-
 firebase.initializeApp(cfg);
 const auth = firebase.auth(), db = firebase.firestore();
-db.enablePersistence({ synchronizeTabs:true }).catch(() => {});
-
+db.enablePersistence({ synchronizeTabs:true }).catch(() => {});   // internetsizken yazılanlar sıraya girer
+let ICE = [{ urls:"stun:stun.l.google.com:19302" }, { urls:"stun:stun.relay.metered.ca:80" }], iceT = null;
+async function loadIce() {
+  clearTimeout(iceT);
+  try {
+    const t = await auth.currentUser.getIdToken(), r = await fetch("/.netlify/functions/turn", { headers:{ Authorization:"Bearer " + t } });
+    const j = r.ok ? await r.json() : []; if (Array.isArray(j) && j.length) ICE = j.concat(ICE.filter(x => String(x.urls).startsWith("stun:")));
+  } catch (_) {}
+  iceT = setTimeout(() => { if (auth.currentUser) loadIce(); }, 30 * 60 * 1000);
+}
 const cid = (a, b) => [a, b].sort().join("_");
 const hm = t => new Date(t).toLocaleTimeString("tr-TR", { hour:"2-digit", minute:"2-digit" });
-const ini = s => (String(s || "").trim()[0] || "?").toUpperCase();
+const ini = s => (String(s).trim()[0] || "?").toUpperCase();
+let readMap = {}; try { readMap = JSON.parse(localStorage.getItem("aile-read") || "{}"); } catch (_) {}
+const saveRead = () => { try { localStorage.setItem("aile-read", JSON.stringify(readMap)); } catch (_) {} };
 
-let me = null, myName = "", myAbout = "Çevrimiçi", regName = "", stage = 0, phone = "";
-let chats = {}, usersMap = {}, other = null, unsubs = [], msgUn = null, first = true;
-let regPhoto = "", msgDead = false, replyObj = null, ctxMsg = null;
-let call = null, inc = null, ringT = null, actx = null, spkLow = false, typingTimer = null;
-let mediaRec = null, audioChunks = [];
-let callHistory = []; try { callHistory = JSON.parse(localStorage.getItem("aile-calls") || "[]"); } catch (_) {}
-let shopItems = []; try { shopItems = JSON.parse(localStorage.getItem("aile-shop") || "[]"); } catch (_) {}
+let me = null, myName = "", regName = "", stage = 0, phone = "", chats = {}, names = {}, other = null, unsubs = [], msgUn = null, first = true;
+let call = null, inc = null, ringT = null, actx = null, spkLow = false;
 
-function toast(m, e) {
-  const el = document.createElement("div");
-  el.className = "t" + (e ? " e" : "");
-  el.textContent = m;
-  $("toasts").appendChild(el);
-  setTimeout(() => el.remove(), e ? 4500 : 2500);
-}
+function toast(m, e) { const el = document.createElement("div"); el.className = "t" + (e ? " e" : ""); el.textContent = m; $("toasts").appendChild(el); setTimeout(() => el.remove(), e ? 5000 : 2600); }
 
-/* ---------- TURN & STUN Sunucu Yapılandırması ---------- */
-function getIceServers() {
-  const list = [
-    { urls: "stun:stun.relay.metered.ca:80" },
-    { urls: "stun:stun.l.google.com:19302" },
-    { urls: "stun:stun1.l.google.com:19302" },
-    { urls: "stun:stun2.l.google.com:19302" }
-  ];
-  try {
-    const saved = JSON.parse(localStorage.getItem("aile-turn") || "null") || window.TURN_CONFIG;
-    if (saved && saved.url && saved.username && saved.credential) {
-      list.push({ urls: saved.url.trim(), username: saved.username.trim(), credential: saved.credential.trim() });
-    }
-  } catch (_) {}
-  return list;
-}
-
-/* ---------- Fotoğraf Sıkıştırma ---------- */
-const okPhoto = p => typeof p === "string" && p.length < 320000 && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
-const face = (uid, nm) => {
-  const u = usersMap[uid];
-  return (u && okPhoto(u.photo)) ? `<img src="${u.photo}" alt="">` : esc(ini(nm));
-};
-function shrink(file, maxSide = 420, quality = 0.72) {
-  return new Promise((ok, no) => {
-    const url = URL.createObjectURL(file), img = new Image();
-    img.onload = () => {
-      let w = img.width, h = img.height;
-      if (w > maxSide || h > maxSide) {
-        if (w > h) { h = Math.round(h * maxSide / w); w = maxSide; }
-        else { w = Math.round(w * maxSide / h); h = maxSide; }
-      }
-      const c = document.createElement("canvas"); c.width = w; c.height = h;
-      c.getContext("2d").drawImage(img, 0, 0, w, h);
-      URL.revokeObjectURL(url);
-      ok(c.toDataURL("image/jpeg", quality));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); no(new Error("Fotoğraf açılamadı.")); };
-    img.src = url;
-  });
-}
-
-function paintMe() {
-  $("me-av").innerHTML = face(me, myName);
-  $("h-me").textContent = myName;
-  $("h-about").textContent = myAbout || "Çevrimiçi";
-}
-
-function updateChatHeader() {
-  if (!other) return;
-  const u = usersMap[other] || {};
-  const c = chats[cid(me, other)] || {};
-  const nm = u.name || (c.names && c.names[other]) || other;
-  $("c-name").textContent = nm;
-  $("c-av").innerHTML = face(other, nm);
-  const isTyping = c.typing && c.typing[other] && (Date.now() - c.typing[other] < 4500);
-  if (isTyping) {
-    $("c-sub").innerHTML = `<span class="online-dot">yazıyor...</span>`;
-  } else if (u.lastSeen && (Date.now() - u.lastSeen < 65000)) {
-    $("c-sub").innerHTML = `<span class="online-dot">Çevrimiçi</span>`;
-  } else if (u.lastSeen) {
-    $("c-sub").textContent = "Son görülme: " + hm(u.lastSeen);
-  } else {
-    $("c-sub").textContent = u.about || "+" + other;
-  }
-}
-
-async function watchUser(n) {
-  if (!n || usersMap[n]?._watching) return;
-  usersMap[n] = usersMap[n] || {};
-  usersMap[n]._watching = true;
-  unsubs.push(db.doc("users/" + n).onSnapshot(d => {
-    if (d.exists) {
-      const data = d.data();
-      usersMap[n] = { ...usersMap[n], ...data, _watching: true };
-      if (data.turn && !localStorage.getItem("aile-turn")) {
-        localStorage.setItem("aile-turn", JSON.stringify(data.turn));
-      }
-      renderList();
-      renderStatuses();
-      updateChatHeader();
-    }
-  }, () => {}));
-}
-
-/* ---------- Ses & Zil ---------- */
+/* ---------- Ses ---------- */
 const ctx = () => { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state !== "running") actx.resume(); return actx; };
 function unlock() { try { ctx(); const a = $("remote"); a.muted = false; const p = a.play(); p && p.catch(() => {}); } catch (_) {} }
 document.addEventListener("pointerdown", unlock, { once:true });
-function beep(fr, d, v) {
-  try {
-    const c = ctx(), t = c.currentTime, g = c.createGain();
-    g.gain.setValueAtTime(v || .07, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
-    g.connect(c.destination);
-    fr.forEach(f => { const o = c.createOscillator(); o.frequency.value = f; o.connect(g); o.start(t); o.stop(t + d + .02); });
-  } catch (_) {}
-}
-function ring(on, incoming) {
-  clearInterval(ringT); ringT = null;
-  if (!on) return;
-  const f = incoming ? [440, 480] : [425];
-  beep(f, .8);
-  ringT = setInterval(() => beep(f, .8), incoming ? 2000 : 3000);
-}
+function beep(fr, d, v) { try { const c = ctx(), t = c.currentTime, g = c.createGain(); g.gain.setValueAtTime(v || .07, t); g.gain.exponentialRampToValueAtTime(.001, t + d); g.connect(c.destination); fr.forEach(f => { const o = c.createOscillator(); o.frequency.value = f; o.connect(g); o.start(t); o.stop(t + d + .02); }); } catch (_) {} }
+function ring(on, incoming) { clearInterval(ringT); ringT = null; if (!on) return; const f = incoming ? [440, 480] : [425]; beep(f, .8); ringT = setInterval(() => beep(f, .8), incoming ? 2000 : 3000); }
 
-/* ---------- Giriş / Kayıt ---------- */
-const norm = v => {
-  let d = String(v || "").replace(/\D/g, "");
-  if (d.startsWith("00")) d = d.slice(2);
-  else if (d.startsWith("0")) d = "90" + d.slice(1);
-  else if (d.length === 10 && d[0] === "5") d = "90" + d;
-  return /^\d{11,15}$/.test(d) ? d : null;
-};
+/* ---------- Giriş / kayıt ---------- */
+const norm = v => { let d = String(v || "").replace(/\D/g, ""); if (d.startsWith("00")) d = d.slice(2); else if (d.startsWith("0")) d = "90" + d.slice(1); else if (d.length === 10 && d[0] === "5") d = "90" + d; return /^\d{11,15}$/.test(d) ? d : null; };
 async function api(a, body) {
-  let r;
-  try { r = await fetch("/.netlify/functions/otp?a=" + a, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) }); }
-  catch (_) { throw new Error("İnternet bağlantısı yok."); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || "Sunucu hatası (" + r.status + ")");
-  return j;
+  let r; try { r = await fetch("/.netlify/functions/otp?a=" + a, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body) }); } catch (_) { throw new Error("İnternet bağlantısı yok."); }
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || "Sunucu hatası (" + r.status + ")"); return j;
 }
-function resetAuth() {
-  stage = 0; phone = "";
-  ["a-code", "a-name", "a-mode", "a-pick", "a-hint"].forEach(i => $(i).classList.add("hidden"));
-  regPhoto = ""; $("a-pick").textContent = "📷"; $("a-photo").value = "";
-  $("a-num").readOnly = false; $("a-code").value = ""; $("a-go").textContent = "Kod gönder";
-}
+function resetAuth() { stage = 0; phone = ""; ["a-code", "a-name", "a-mode"].forEach(i => $(i).classList.add("hidden")); $("a-num").readOnly = false; $("a-code").value = ""; $("a-go").textContent = "Kod gönder"; }
 async function go() {
   $("a-go").disabled = true;
   try {
     if (stage === 0) {
-      const n = norm($("a-num").value);
-      if (!n) throw new Error("Geçerli bir telefon numarası yazın.");
-      await api("send", { phone:n });
-      phone = n; stage = 1; $("a-num").readOnly = true;
-      ["a-code", "a-name", "a-mode", "a-pick", "a-hint"].forEach(i => $(i).classList.remove("hidden"));
-      $("a-go").textContent = "Giriş yap"; $("a-code").focus();
-      toast("Kod SMS ile gönderildi.");
+      const n = norm($("a-num").value); if (!n) throw new Error("Geçerli bir telefon numarası yazın.");
+      await api("send", { phone:n }); phone = n; stage = 1; $("a-num").readOnly = true;
+      ["a-code", "a-name", "a-mode"].forEach(i => $(i).classList.remove("hidden")); $("a-go").textContent = "Giriş yap"; $("a-code").focus(); toast("Kod SMS ile gönderildi.");
     } else {
-      const code = $("a-code").value.replace(/\D/g, "").trim();
-      if (code.length !== 6) throw new Error("SMS ile gelen 6 haneli kodu yazın.");
-      regName = $("a-name").value.trim();
-      const j = await api("verify", { phone, code });
-      await auth.signInWithCustomToken(j.token);
+      const code = $("a-code").value.replace(/\D/g, ""); if (code.length !== 6) throw new Error("6 haneli kodu yazın.");
+      regName = $("a-name").value.trim(); const j = await api("verify", { phone, code }); await auth.signInWithCustomToken(j.token);
     }
   } catch (e) { toast(e.message || "Hata", true); }
   $("a-go").disabled = false;
 }
-
-/* ---------- Auth State & Realtime Listeners ---------- */
-let presenceTimer = null;
 auth.onAuthStateChanged(async u => {
-  unsubs.forEach(f => f()); unsubs = []; first = true; clearInterval(presenceTimer);
-  if (!u) {
-    resetAuth();
-    if (msgUn) { msgUn(); msgUn = null; }
-    other = null; if (call) endCall(false); me = null;
-    $("app").classList.add("hidden"); $("chat").classList.add("hidden"); $("auth").classList.remove("hidden");
-    return;
-  }
-  me = u.uid; myName = regName || ("+" + me); usersMap = {};
-  const pic = regPhoto;
-  $("auth").classList.add("hidden"); $("app").classList.remove("hidden");
-  paintMe();
-
-  try {
-    const ref = db.doc("users/" + me), d = await ref.get();
-    if (d.exists) {
-      const ud = d.data();
-      myName = ud.name || myName;
-      myAbout = ud.about || "Çevrimiçi";
-      usersMap[me] = { ...ud, photo: pic || ud.photo || "" };
-      if (pic) await ref.set({ photo:pic, lastSeen:Date.now() }, { merge:true });
-      else await ref.set({ lastSeen:Date.now() }, { merge:true });
-      if (ud.turn && !localStorage.getItem("aile-turn")) localStorage.setItem("aile-turn", JSON.stringify(ud.turn));
-    } else {
-      usersMap[me] = { name:myName, uid:me, photo:pic, about:myAbout, lastSeen:Date.now() };
-      await ref.set(usersMap[me]);
-    }
-    paintMe(); renderStatuses();
-  } catch (e) { toast("Profil yüklenemedi: " + (e.code || e.message), true); }
-
-  presenceTimer = setInterval(() => {
-    if (me && navigator.onLine) db.doc("users/" + me).set({ lastSeen:Date.now() }, { merge:true }).catch(() => {});
-  }, 45000);
-
+  unsubs.forEach(f => f()); unsubs = []; first = true;
+  if (!u) { clearTimeout(iceT); resetAuth(); if (msgUn) { msgUn(); msgUn = null; } other = null; if (call) endCall(false); me = null; $("app").classList.add("hidden"); $("chat").classList.add("hidden"); $("auth").classList.remove("hidden"); return; }
+  me = u.uid; loadIce(); myName = regName || me;
+  $("auth").classList.add("hidden"); $("app").classList.remove("hidden"); $("h-me").textContent = myName;
+  try { const d = await db.doc("users/" + me).get(); if (d.exists) { myName = d.data().name; $("h-me").textContent = myName; } else { myName = regName || ("+" + me); await db.doc("users/" + me).set({ name:myName, uid:me }); $("h-me").textContent = myName; } } catch (_) {}
   unsubs.push(db.collection("chats").where("members", "array-contains", me).onSnapshot(s => {
-    s.docChanges().forEach(ch => {
-      const d = ch.doc.data();
-      const peerId = ch.doc.id.split("_").find(x => x !== me);
-      if (!first && ch.type !== "removed" && d.lastFrom !== me && other !== peerId && !ch.doc.metadata.hasPendingWrites) {
-        beep([880, 1100], .16, .06);
-        const sender = (usersMap[d.lastFrom] && usersMap[d.lastFrom].name) || (d.names && d.names[d.lastFrom]) || d.lastFrom;
-        toast("💬 " + sender + ": " + String(d.last || "").slice(0, 45));
-      }
-    });
-    first = false; chats = {};
-    s.forEach(d => {
-      chats[d.id] = d.data();
-      const peerId = d.data().members.find(x => x !== me);
-      if (peerId) watchUser(peerId);
-    });
-    renderList();
-    updateChatHeader();
-    if (msgDead && other && chats[cid(me, other)] && !s.metadata.hasPendingWrites) listenMsgs(cid(me, other));
+    s.docChanges().forEach(ch => { const d = ch.doc.data();
+      if (!first && ch.type !== "removed" && d.lastFrom !== me && other !== ch.doc.id.split("_").find(x => x !== me) && !ch.doc.metadata.hasPendingWrites) { beep([880], .15, .05); toast("💬 " + ((d.names && d.names[d.lastFrom]) || d.lastFrom) + ": " + d.last.slice(0, 40)); } });
+    first = false; chats = {}; s.forEach(d => chats[d.id] = d.data()); renderList();
   }, e => toast("Sohbetler okunamıyor: " + (e.code || e.message), true)));
-
-  unsubs.push(db.collection("calls").where("to", "==", me).where("status", "==", "ringing").onSnapshot(s => {
-    s.docChanges().forEach(ch => {
-      const d = ch.doc.data();
-      if (ch.type === "added" && Date.now() - d.at < 60000 && !call && !inc) incoming(ch.doc.id, d);
-    });
-  }, () => {}));
+  unsubs.push(db.collection("calls").where("to", "==", me).where("status", "==", "ringing").onSnapshot(s => s.docChanges().forEach(ch => {
+    const d = ch.doc.data(); if (ch.type === "added" && Date.now() - d.at < 60000 && !call && !inc) incoming(ch.doc.id, d); }), e => toast("Arama dinlenemiyor: " + (e.code || e.message), true)));
 });
 
-/* ---------- Sohbet Listesi & Sekmeler ---------- */
+/* ---------- Sohbet listesi ---------- */
+function unreadOf(id, c) { return c.lastFrom !== me && c.lastTs > (readMap[id] || 0); }
 function renderList() {
-  const q = $("q").value.trim().toLocaleLowerCase("tr-TR");
-  const rows = Object.keys(chats).sort((a, b) => (chats[b].lastTs || 0) - (chats[a].lastTs || 0)).map(id => {
-    const c = chats[id], o = c.members.find(x => x !== me);
-    const u = usersMap[o] || {};
-    const nm = u.name || (c.names && c.names[o]) || o;
-    const isTyping = c.typing && c.typing[o] && (Date.now() - c.typing[o] < 4500);
-    const myRead = (c.readBy && c.readBy[me]) || 0;
-    const peerRead = (c.readBy && c.readBy[o]) || 0;
-    const unread = c.lastFrom !== me && (c.lastTs || 0) > myRead;
-    const seenByPeer = c.lastFrom === me && peerRead >= (c.lastTs || 0);
-    return { id, c, o, nm, isTyping, unread, seenByPeer };
-  });
-  const shown = rows.filter(r => !q || r.nm.toLocaleLowerCase("tr-TR").includes(q) || r.o.includes(q));
-  const day = t => !t ? "" : (new Date(t).toDateString() === new Date().toDateString() ? hm(t) : new Date(t).toLocaleDateString("tr-TR", { day:"numeric", month:"short" }));
-
-  $("list").innerHTML = shown.length ? shown.map(({ c, o, nm, isTyping, unread, seenByPeer }) => `
-    <div class="th" data-a="open" data-n="${esc(o)}">
-      <div class="av">${face(o, nm)}</div>
-      <div class="grow">
-        <b>${esc(nm)}</b>
-        <div class="sub">${isTyping ? `<span class="online-dot">yazıyor...</span>` : `${c.lastFrom === me ? `<span class="${seenByPeer ? "tick-read" : ""}">${seenByPeer ? "✓✓ " : "✓ "}</span>` : ""}${esc(c.last)}`}</div>
-      </div>
-      <div style="text-align:right">
-        <small style="${unread ? "color:#00a884;font-weight:700" : ""}">${day(c.lastTs)}</small>
-        ${unread ? `<div><span class="bd">Yeni</span></div>` : ""}
-      </div>
-    </div>`).join("")
-    : rows.length ? `<div class="empty">Aramaya uygun sohbet bulunamadı.</div>`
-    : `<div class="empty"><span>👨‍👩‍👧‍👦</span>Henüz sohbet yok.<br>“Yeni sohbet” butonuna basıp aile üyesinin numarasını yazın.</div>`;
+  const ids = Object.keys(chats).sort((a, b) => chats[b].lastTs - chats[a].lastTs);
+  $("list").innerHTML = ids.length ? ids.map(id => { const c = chats[id], o = c.members.find(x => x !== me), nm = (c.names && c.names[o]) || o;
+    return `<div class="th" data-a="open" data-n="${esc(o)}"><div class="av">${esc(ini(nm))}</div><div class="grow"><b>${esc(nm)}</b><div class="sub">${c.lastFrom === me ? "✓ " : ""}${esc(c.last)}</div></div>
+    <div style="text-align:right"><small>${hm(c.lastTs)}</small>${unreadOf(id, c) ? `<div><span class="bd">●</span></div>` : ""}</div></div>`; }).join("")
+    : `<p style="text-align:center;color:#8696a0;padding:2rem">Henüz sohbet yok.<br>Sağ alttaki ＋ ile aile üyesinin numarasını yazın.</p>`;
 }
-
 async function newChat() {
-  const n = norm(prompt("Aile üyesinin telefon numarası (örn. 0555...):") || "");
-  if (!n) return;
-  if (n === me) return toast("Kendi numaranızı yazdınız.", true);
-  try {
-    const d = await db.doc("users/" + n).get();
-    if (!d.exists) return toast("Bu numara henüz uygulamaya girmemiş. Ona site linkini gönderin.", true);
-    usersMap[n] = d.data();
-  } catch (_) { return toast("Kişi aranamadı. İnternet bağlantınızı kontrol edin.", true); }
+  const n = norm(prompt("Kişinin telefon numarası:") || ""); if (!n) return;
+  if (n === me) return toast("Kendi numaranız bu.", true);
+  try { const d = await db.doc("users/" + n).get(); if (!d.exists) return toast("Bu numara henüz uygulamaya girmemiş. Ona linki gönderin.", true); names[n] = d.data().name; }
+  catch (_) { return toast("Kişi aranamadı. İnternet var mı?", true); }
   openChat(n);
 }
 
-/* ---------- Durum (24 Saatlik Hikaye) ---------- */
-function renderStatuses() {
-  const now = Date.now(), dayMs = 24 * 60 * 60 * 1000;
-  const list = Object.entries(usersMap)
-    .filter(([, u]) => u && (u.statusText || u.statusPhoto) && u.statusAt && (now - u.statusAt < dayMs))
-    .sort((a, b) => b[1].statusAt - a[1].statusAt);
-  $("status-list").innerHTML = list.length ? list.map(([uid, u]) => `
-    <div class="card">
-      <div class="row">
-        <div class="av" style="width:2.5rem;height:2.5rem;border:2px solid #00a884">${face(uid, u.name || uid)}</div>
-        <div class="grow"><b>${esc(uid === me ? "Ben (" + myName + ")" : (u.name || uid))}</b><br><small>${hm(u.statusAt)}</small></div>
-      </div>
-      ${okPhoto(u.statusPhoto) ? `<img src="${u.statusPhoto}" style="width:100%;max-height:16rem;object-fit:cover;border-radius:.6rem">` : ""}
-      ${u.statusText ? `<div style="font-size:.95rem">${esc(u.statusText)}</div>` : ""}
-    </div>`).join("") : `<div class="empty"><span>⭕</span>Son 24 saatte paylaşılan bir durum yok.</div>`;
-}
-
-async function postStatus(photoData = "") {
-  const txt = $("st-in").value.trim();
-  if (!txt && !photoData) return toast("Durum yazısı yazın veya fotoğraf seçin.", true);
-  try {
-    const payload = { statusText: txt, statusAt: Date.now() };
-    payload.statusPhoto = photoData || "";
-    await db.doc("users/" + me).set(payload, { merge:true });
-    usersMap[me] = { ...(usersMap[me] || {}), ...payload };
-    $("st-in").value = "";
-    renderStatuses();
-    toast("Durum paylaşıldı!");
-  } catch (e) { toast("Durum paylaşılamadı: " + (e.message || e), true); }
-}
-
-/* ---------- Arama Geçmişi & Alışveriş Listesi ---------- */
-function logCall(peerId, video, dir, durSec) {
-  callHistory.unshift({ peerId, video, dir, durSec, at: Date.now() });
-  callHistory = callHistory.slice(0, 40);
-  try { localStorage.setItem("aile-calls", JSON.stringify(callHistory)); } catch (_) {}
-  renderCalls();
-}
-function renderCalls() {
-  $("calls-list").innerHTML = callHistory.length ? callHistory.map(x => {
-    const nm = (usersMap[x.peerId] && usersMap[x.peerId].name) || x.peerId;
-    const icon = x.dir === "missed" ? "↙️ Cevapsız" : x.dir === "in" ? "↙️ Gelen" : "↗️ Giden";
-    const dur = x.durSec ? ` · ${Math.floor(x.durSec / 60)} dk ${x.durSec % 60} sn` : "";
-    return `<div class="th">
-      <div class="av">${face(x.peerId, nm)}</div>
-      <div class="grow"><b>${esc(nm)}</b><div class="sub" style="${x.dir === "missed" ? "color:#e11d48" : ""}">${icon}${dur} · ${hm(x.at)}</div></div>
-      <button class="icon-btn" data-a="callFromLog" data-n="${esc(x.peerId)}" data-v="${x.video ? 1 : 0}">${x.video ? "📹" : "📞"}</button>
-    </div>`;
-  }).join("") : `<div class="empty"><span>📞</span>Henüz arama kaydı yok.</div>`;
-}
-function renderShop() {
-  $("shop-list").innerHTML = shopItems.map((it, idx) => `
-    <div class="row" style="justify-content:space-between;background:#111b21;padding:.5rem .7rem;border-radius:.6rem">
-      <span onclick="window._togShop(${idx})" style="cursor:pointer;${it.done ? "text-decoration:line-through;color:#8696a0" : ""}">${it.done ? "✅" : "⬜"} ${esc(it.t)}</span>
-      <button onclick="window._delShop(${idx})" style="padding:.2rem .45rem;background:transparent;color:#8696a0">✕</button>
-    </div>`).join("");
-}
-window._togShop = i => { shopItems[i].done = !shopItems[i].done; localStorage.setItem("aile-shop", JSON.stringify(shopItems)); renderShop(); };
-window._delShop = i => { shopItems.splice(i, 1); localStorage.setItem("aile-shop", JSON.stringify(shopItems)); renderShop(); };
-
-/* ---------- Sohbet Ekranı & Zengin Mesajlaşma ---------- */
+/* ---------- Mesajlaşma ---------- */
 async function openChat(n) {
-  other = n; replyObj = null; $("reply-bar").classList.add("hidden");
-  watchUser(n);
-  updateChatHeader();
-  $("chat").classList.remove("hidden");
-  $("msgs").innerHTML = "";
-  listenMsgs(cid(me, n));
-}
-
-function listenMsgs(id) {
+  other = n;
+  if (!names[n]) { const c = chats[cid(me, n)]; names[n] = (c && c.names && c.names[n]) || n; try { const d = await db.doc("users/" + n).get(); if (d.exists) names[n] = d.data().name; } catch (_) {} }
+  const id = cid(me, n);
+  $("c-name").textContent = names[n]; $("c-num").textContent = n; $("c-av").textContent = ini(names[n]); $("chat").classList.remove("hidden");
   if (msgUn) msgUn();
-  msgDead = false;
-  msgUn = db.collection("chats/" + id + "/messages").orderBy("at", "desc").limit(150).onSnapshot({ includeMetadataChanges:true }, s => {
-    const c = chats[id] || {};
-    const peerRead = (c.readBy && c.readBy[other]) || 0;
-    const docs = s.docs.slice().reverse();
-
-    $("msgs").innerHTML = docs.map(d => {
-      const m = d.data(), mine = m.from === me;
+  msgUn = db.collection("chats/" + id + "/messages").orderBy("at", "desc").limit(200).onSnapshot({ includeMetadataChanges:true }, s => {
+    $("msgs").innerHTML = s.docs.slice().reverse().map(d => { const m = d.data(), mine = m.from === me;
       if (m.sys) return `<div class="sy">${esc(m.text)}</div>`;
-      if (m.deleted) return `<div class="bub ${mine ? "me" : "ot"}" style="font-style:italic;color:#8696a0">🚫 Bu mesaj silindi</div>`;
-
-      const reacts = m.reactions ? Object.values(m.reactions).filter(Boolean).join("") : "";
-      const seen = mine && peerRead >= m.at;
-      const tick = mine ? (d.metadata.hasPendingWrites ? "⏳" : `<span class="${seen ? "tick-read" : ""}">${seen ? "✓✓" : "✓"}</span>`) : "";
-
-      return `<div class="bub ${mine ? "me" : "ot"} ${reacts ? "has-react" : ""}" data-mid="${esc(d.id)}" data-mine="${mine ? 1 : 0}" data-txt="${esc(m.text || (m.img ? "📷 Fotoğraf" : "🎤 Sesli mesaj"))}">
-        ${m.replyTo ? `<div class="qt"><b>${esc(m.replyTo.who)}</b><br>${esc(m.replyTo.text)}</div>` : ""}
-        ${okPhoto(m.img) ? `<img class="cimg" src="${m.img}" alt="">` : ""}
-        ${m.audio ? `<audio controls src="${m.audio}"></audio>` : ""}
-        ${m.text ? `<div>${esc(m.text)}</div>` : ""}
-        <div class="tm">${hm(m.at)} ${tick}</div>
-        ${reacts ? `<div class="react-badge">${esc(reacts)}</div>` : ""}
-      </div>`;
-    }).join("");
-
-    $("msgs").scrollTop = $("msgs").scrollHeight;
-    if (chats[id]) {
-      db.doc("chats/" + id).set({ readBy: { [me]: Date.now() } }, { merge:true }).catch(() => {});
-    }
-  }, () => { msgDead = true; });
+      return `<div class="bub ${mine ? "me" : "ot"}">${esc(m.text)}<div class="tm">${hm(m.at)}${mine ? (d.metadata.hasPendingWrites ? " ⏳" : " ✓") : ""}</div></div>`; }).join("");
+    $("msgs").scrollTop = $("msgs").scrollHeight; readMap[id] = Date.now(); saveRead(); renderList();
+  }, () => {});
 }
-
-function writeMsg(payload, previewText, sys = false) {
-  if (!other) return;
+function write(text, sys) {
   const id = cid(me, other), at = Date.now(), b = db.batch();
-  const members = chats[id] ? chats[id].members : [me, other].sort();
-  const peerName = (usersMap[other] && usersMap[other].name) || other;
-  const msgDoc = sys ? { from:me, text:previewText, at, sys:true } : { from:me, at, ...payload };
-  if (replyObj && !sys) {
-    msgDoc.replyTo = replyObj;
-    replyObj = null;
-    $("reply-bar").classList.add("hidden");
-  }
-  b.set(db.doc("chats/" + id), {
-    members,
-    names: { [me]: myName, [other]: peerName },
-    last: previewText,
-    lastFrom: me,
-    lastTs: at,
-    readBy: { [me]: at },
-    typing: { [me]: 0 }
-  }, { merge:true });
-  b.set(db.collection("chats/" + id + "/messages").doc(), msgDoc);
-  const peer = other;
-  b.commit().then(() => { if (msgDead && other === peer) listenMsgs(id); }).catch(e => toast("Gönderilemedi: " + (e.code || e.message), true));
+  b.set(db.doc("chats/" + id), { members:[me, other], names:{ [me]:myName, [other]:names[other] || other }, last:text, lastFrom:me, lastTs:at }, { merge:true });
+  b.set(db.collection("chats/" + id + "/messages").doc(), sys ? { from:me, text, at, sys:true } : { from:me, text, at });
+  b.commit().catch(e => toast("Gönderilemedi: " + (e.code || e.message), true));
 }
+function send() { const t = $("m-in").value.trim(); if (!t || !other) return; $("m-in").value = ""; write(t.slice(0, 2000)); }
+function closeChat() { if (msgUn) msgUn(); msgUn = null; other = null; $("chat").classList.add("hidden"); renderList(); }
 
-function send() {
-  const t = $("m-in").value.trim();
-  if (!t || !other) return;
-  $("m-in").value = "";
-  $("emoji-bar").classList.add("hidden");
-  writeMsg({ text: t.slice(0, 2000) }, t.slice(0, 80));
-}
-
-function closeChat() {
-  if (msgUn) msgUn();
-  msgUn = null; other = null;
-  $("chat").classList.add("hidden");
-  renderList();
-}
-
-/* ---------- Sesli Mesaj Kaydı ---------- */
-async function toggleRec() {
-  if (mediaRec && mediaRec.state === "recording") {
-    mediaRec.stop();
-    $("mic-btn").textContent = "🎙️";
-    $("mic-btn").classList.remove("r");
-    return;
-  }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio:true });
-    audioChunks = [];
-    mediaRec = new MediaRecorder(stream);
-    mediaRec.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
-    mediaRec.onstop = () => {
-      stream.getTracks().forEach(t => t.stop());
-      const blob = new Blob(audioChunks, { type: mediaRec.mimeType || "audio/webm" });
-      if (blob.size > 380000) return toast("Sesli mesaj çok uzun (en fazla ~20 sn).", true);
-      const reader = new FileReader();
-      reader.onloadend = () => writeMsg({ audio: reader.result }, "🎤 Sesli mesaj");
-      reader.readAsDataURL(blob);
-    };
-    mediaRec.start();
-    $("mic-btn").textContent = "⏹️";
-    $("mic-btn").classList.add("r");
-    toast("Ses kaydediliyor... Bitirmek için tekrar dokunun.");
-    setTimeout(() => { if (mediaRec && mediaRec.state === "recording") toggleRec(); }, 20000);
-  } catch (_) { toast("Mikrofon izni verilmedi.", true); }
-}
-
-/* ---------- Sesli ve Görüntülü Arama (WebRTC + TURN) ---------- */
-const camOpts = facing => ({ facingMode:facing, width:{ ideal:640 }, height:{ ideal:480 } });
-const getMedia = video => navigator.mediaDevices.getUserMedia({
-  audio: { echoCancellation:true, noiseSuppression:true, autoGainControl:true },
-  video: video ? camOpts("user") : false
-});
-
-function showVideo(stream) {
-  $("callov").classList.add("vid");
-  ["rv", "lv", "k-cam", "k-flip"].forEach(i => $(i).classList.remove("hidden"));
-  $("rv").muted = false;
-  $("lv").srcObject = stream;
-  $("lv").play().catch(() => {});
-  $("k-cam").textContent = "📷 Kamera";
-}
-function hideVideo() {
-  $("callov").classList.remove("vid");
-  ["rv", "lv", "k-cam", "k-flip"].forEach(i => $(i).classList.add("hidden"));
-  $("rv").srcObject = null; $("lv").srcObject = null;
-}
-
-async function flip() {
-  if (!call || !call.video || call.flipping) return;
-  const c = call, old = c.stream.getVideoTracks()[0];
-  c.flipping = true;
-  const next = c.facing === "environment" ? "user" : "environment", was = old.enabled;
-  old.stop();
-  let t;
-  try {
-    t = (await navigator.mediaDevices.getUserMedia({ video:camOpts(next) })).getVideoTracks()[0];
-    c.facing = next;
-  } catch (_) {
-    toast("Kamera çevrilemedi.", true);
-    try { t = (await navigator.mediaDevices.getUserMedia({ video:camOpts(c.facing || "user") })).getVideoTracks()[0]; } catch (e) {}
-  }
-  c.flipping = false;
-  if (!t) return;
-  if (call !== c) return t.stop();
-  t.enabled = was;
-  c.stream.removeTrack(old);
-  c.stream.addTrack(t);
-  const snd = c.pc.getSenders().find(x => x.track && x.track.kind === "video");
-  if (snd) await snd.replaceTrack(t).catch(() => {});
-  $("lv").style.transform = c.facing === "environment" ? "none" : "scaleX(-1)";
-  $("lv").srcObject = c.stream;
-}
-
-async function setRemote(pc, desc) {
-  await pc.setRemoteDescription(desc);
-  (pc._q || []).forEach(c => pc.addIceCandidate(c).catch(() => {}));
-  pc._q = [];
-}
-function addCand(pc, c) {
-  if (pc.remoteDescription) pc.addIceCandidate(c).catch(() => {});
-  else (pc._q = pc._q || []).push(c);
-}
-
+/* ---------- Arama (WebRTC, sinyalleşme Firestore) ---------- */
+const mic = () => navigator.mediaDevices.getUserMedia({ audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true }, video:false });
+async function setRemote(pc, desc) { await pc.setRemoteDescription(desc); (pc._q || []).forEach(c => pc.addIceCandidate(c).catch(() => {})); pc._q = []; }
+function addCand(pc, c) { if (pc.remoteDescription) pc.addIceCandidate(c).catch(() => {}); else (pc._q = pc._q || []).push(c); }
 function connected() {
   if (!call || call.start) return;
-  clearTimeout(call.to); clearTimeout(call.ct); ring(false);
-  call.start = Date.now();
-  $("k-st").textContent = "Görüşmede";
-  call.tm = setInterval(() => {
-    const s = Math.floor((Date.now() - call.start) / 1000);
-    $("k-time").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
-  }, 500);
+  clearTimeout(call.to); clearTimeout(call.ct); ring(false); call.start = Date.now(); $("k-st").textContent = "Görüşmede";
+  call.tm = setInterval(() => { const s = Math.floor((Date.now() - call.start) / 1000); $("k-time").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 500);
 }
-function ctimeout() {
-  return setTimeout(() => {
-    if (call && !call.start) {
-      toast("Bağlantı kurulamadı. Ayarlardan Metered TURN sunucusunu kontrol edin.", true);
-      endCall(true);
-    }
-  }, 22000);
-}
-
-let dbgT = null;
-function stopDiag() { clearInterval(dbgT); dbgT = null; $("k-dbg").textContent = ""; }
+function ctimeout() { return setTimeout(() => { if (call && !call.start) { toast("Ses yolu kurulamadı (farklı ağlar olabilir).", true); endCall(true); } }, 20000); }
+let dbgT = null, an = null;
+function stopDiag() { clearInterval(dbgT); dbgT = null; an = null; $("k-dbg").textContent = ""; }
 function startDiag() {
   stopDiag();
+  try { const c = ctx(), src = c.createMediaStreamSource(call.stream); an = c.createAnalyser(); an.fftSize = 256; src.connect(an); } catch (_) { an = null; }
   dbgT = setInterval(async () => {
-    if (!call) return;
-    const pc = call.pc;
-    let rx = 0, tx = 0;
-    try {
-      (await pc.getStats()).forEach(r => {
-        if (r.type === "inbound-rtp") rx += r.packetsReceived || 0;
-        if (r.type === "outbound-rtp") tx += r.packetsSent || 0;
-      });
-    } catch (_) {}
-    $("k-dbg").textContent = "Durum: " + pc.iceConnectionState + " | Giden: " + tx + " | Gelen: " + rx;
+    if (!call) return; const pc = call.pc; let lv = 0, rx = 0, tx = 0;
+    if (an) { const b = new Uint8Array(an.fftSize); an.getByteTimeDomainData(b); let m = 0; b.forEach(v => m = Math.max(m, Math.abs(v - 128))); lv = Math.min(10, Math.round(m / 6)); }
+    try { (await pc.getStats()).forEach(r => { if (r.type === "inbound-rtp" && r.kind === "audio") rx = r.packetsReceived || 0; if (r.type === "outbound-rtp" && r.kind === "audio") tx = r.packetsSent || 0; }); } catch (_) {}
+    $("k-dbg").textContent = "Ağ: " + pc.iceConnectionState + "  |  Mikrofon: " + "▮".repeat(lv) + "▯".repeat(10 - lv) + "\nGiden paket: " + tx + "  |  Gelen paket: " + rx;
   }, 1000);
 }
-
 function mkpc(stream, ref, side) {
-  const pc = new RTCPeerConnection({ iceServers: getIceServers(), iceTransportPolicy: "all" });
+  const pc = new RTCPeerConnection({ iceServers:ICE });
   stream.getTracks().forEach(t => pc.addTrack(t, stream));
-
-  const remoteStream = new MediaStream();
-  pc.ontrack = e => {
-    const tracks = (e.streams && e.streams[0]) ? e.streams[0].getTracks() : [e.track];
-    tracks.forEach(tr => {
-      if (!remoteStream.getTracks().some(x => x.id === tr.id)) remoteStream.addTrack(tr);
-    });
-    const a = $("remote");
-    a.srcObject = remoteStream; a.muted = false; a.volume = spkLow ? .35 : 1;
-    a.play().catch(() => {});
-
-    const rv = $("rv");
-    rv.srcObject = remoteStream; rv.muted = false;
-    rv.play().catch(() => {
-      toast("Görüntü/ses için ekrana dokunun.", true);
-      document.addEventListener("pointerdown", () => { rv.play().catch(() => {}); a.play().catch(() => {}); }, { once:true });
-    });
-  };
-
+  pc.ontrack = e => { const rs = e.streams[0] || new MediaStream([e.track]); const a = $("remote"); a.srcObject = rs; a.muted = false; a.volume = spkLow ? .35 : 1;
+    a.play().catch(() => { toast("Sesi açmak için ekrana dokunun.", true); document.addEventListener("pointerdown", () => a.play(), { once:true }); }); };
   pc.onicecandidate = e => { if (e.candidate) ref.collection(side + "C").add(e.candidate.toJSON()).catch(() => {}); };
-  pc.oniceconnectionstatechange = () => {
-    const st = pc.iceConnectionState;
+  pc.oniceconnectionstatechange = () => { const st = pc.iceConnectionState;
     if (st === "connected" || st === "completed") connected();
-    else if (st === "failed") { toast("Ağ bağlantısı kurulamadı (TURN sunucusu gerekebilir).", true); endCall(true); }
-  };
+    else if (st === "failed") { toast("Bağlantı kurulamadı (ağ engeli).", true); endCall(true); } };
   return pc;
 }
-
-function showCall(n, st) {
-  const nm = (usersMap[n] && usersMap[n].name) || n;
-  $("callov").classList.remove("hidden");
-  $("k-name").textContent = nm;
-  $("k-av").innerHTML = face(n, nm);
-  $("k-st").textContent = st;
-  $("k-time").textContent = "00:00";
-  $("k-mute").textContent = "🎙️ Sessiz";
-}
-
-async function dialOut(video) {
-  unlock();
-  if (call || !other) return;
-  const n = other;
+function showCall(n, st) { $("callov").classList.remove("hidden"); $("k-name").textContent = names[n] || n; $("k-av").textContent = ini(names[n] || n); $("k-st").textContent = st; $("k-time").textContent = "00:00"; $("k-mute").textContent = "🎙️ Sessiz"; }
+async function dialOut() {
+  unlock(); if (call || !other) return; const n = other;
   if (!navigator.onLine) return toast("İnternet yok.", true);
-  let stream;
-  try { stream = await getMedia(video); }
-  catch (_) { return toast(video ? "Kamera veya mikrofon izni verilmedi." : "Mikrofon izni verilmedi.", true); }
-  if (call) return stream.getTracks().forEach(t => t.stop());
-
-  const ref = db.collection("calls").doc();
-  call = { ref, stream, video, dir:"out", num:n, un:[] };
-  showCall(n, "Çalıyor…");
-  if (video) showVideo(stream);
-  ring(true, false);
-
-  const pc = call.pc = mkpc(stream, ref, "caller");
-  startDiag();
+  let stream; try { stream = await mic(); } catch (_) { return toast("Mikrofon izni verilmedi (HTTPS gerekir).", true); }
+  const ref = db.collection("calls").doc(); call = { ref, stream, dir:"out", num:n, un:[] };
+  showCall(n, "Çalıyor…"); ring(true, false);
+  const pc = call.pc = mkpc(stream, ref, "caller"); startDiag();
   try {
-    const o = await pc.createOffer();
-    await ref.set({ from:me, to:n, fromName:myName, video, status:"ringing", at:Date.now(), offer:{ type:o.type, sdp:o.sdp } });
-    if (!call || call.ref !== ref) return ref.update({ status:"ended" }).catch(() => {});
-    await pc.setLocalDescription(o);
+    const o = await pc.createOffer(); await pc.setLocalDescription(o);
+    await ref.set({ from:me, to:n, fromName:myName, status:"ringing", at:Date.now(), offer:{ type:o.type, sdp:o.sdp } });
   } catch (e) { toast("Arama başlatılamadı: " + (e.code || e.message), true); return endCall(false); }
-
-  call.un.push(ref.onSnapshot(s => {
-    const d = s.data();
-    if (!d || !call || call.ref !== ref) return;
-    if (d.answer && !call.got) {
-      call.got = true; clearTimeout(call.to); ring(false);
-      $("k-st").textContent = "Bağlanıyor…";
-      call.ct = ctimeout();
-      setRemote(pc, d.answer).catch(e => toast("Cevap işlenemedi: " + (e.message || e), true));
-    }
-    if (d.status === "rejected") { toast("Arama reddedildi.", true); endCall(false); }
-    else if (d.status === "ended") endCall(false);
-  }));
+  call.un.push(ref.onSnapshot(s => { const d = s.data(); if (!d || !call || call.ref !== ref) return;
+    if (d.answer && !call.got) { call.got = true; clearTimeout(call.to); ring(false); $("k-st").textContent = "Bağlanıyor…"; call.ct = ctimeout(); setRemote(pc, d.answer).catch(e => toast("Cevap işlenemedi: " + (e.message || e), true)); }
+    if (d.status === "rejected") { toast("Arama reddedildi.", true); endCall(false); } else if (d.status === "ended") endCall(false); }));
   call.un.push(ref.collection("calleeC").onSnapshot(s => s.docChanges().forEach(c => c.type === "added" && addCand(pc, c.doc.data()))));
   call.to = setTimeout(() => { if (call && !call.start) { toast("Cevap verilmedi.", true); endCall(true); } }, 45000);
 }
-
 function incoming(id, d) {
-  inc = { id, d, un:null };
-  watchUser(d.from);
-  const nm = (usersMap[d.from] && usersMap[d.from].name) || d.fromName || d.from;
-  $("i-name").textContent = nm;
-  $("i-av").innerHTML = face(d.from, nm);
-  $("i-kind").textContent = d.video ? "📹 GELEN GÖRÜNTÜLÜ ARAMA" : "📞 GELEN SESLİ ARAMA";
-  $("incov").classList.remove("hidden");
-  ring(true, true);
-  if (navigator.vibrate) navigator.vibrate([500, 250, 500, 250, 500]);
-  inc.un = db.collection("calls").doc(id).onSnapshot(s => {
-    const x = s.data();
-    if (inc && inc.id === id && x && x.status !== "ringing" && !call) {
-      logCall(d.from, !!d.video, "missed", 0);
-      dropInc();
-    }
-  });
+  inc = { id, d, un:null }; names[d.from] = names[d.from] || d.fromName || d.from;
+  $("i-name").textContent = names[d.from]; $("incov").classList.remove("hidden"); ring(true, true); if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+  inc.un = db.collection("calls").doc(id).onSnapshot(s => { const x = s.data(); if (inc && inc.id === id && x && x.status !== "ringing" && !call) dropInc(); });
 }
 function dropInc() { ring(false); if (inc && inc.un) inc.un(); inc = null; $("incov").classList.add("hidden"); }
-
 async function accept() {
-  unlock();
-  if (!inc) return;
-  const { id, d } = inc;
-  dropInc();
-  let stream;
-  try { stream = await getMedia(!!d.video); }
-  catch (_) {
-    toast(d.video ? "Kamera veya mikrofon izni verilmedi." : "Mikrofon izni verilmedi.", true);
-    db.collection("calls").doc(id).update({ status:"rejected" }).catch(() => {});
-    return;
-  }
-  const ref = db.collection("calls").doc(id);
-  call = { ref, stream, video:!!d.video, dir:"in", num:d.from, un:[] };
-  showCall(d.from, "Bağlanıyor…");
-  if (d.video) showVideo(stream);
-
-  const pc = call.pc = mkpc(stream, ref, "callee");
-  startDiag();
-  call.ct = ctimeout();
-  try {
-    await setRemote(pc, d.offer);
-    const a = await pc.createAnswer();
-    await pc.setLocalDescription(a);
-    await ref.update({ answer:{ type:a.type, sdp:a.sdp }, status:"active" });
-  } catch (e) { toast("Cevaplanamadı: " + (e.code || e.message), true); return endCall(true); }
-
+  unlock(); if (!inc) return; const { id, d } = inc; dropInc();
+  let stream; try { stream = await mic(); } catch (_) { toast("Mikrofon izni verilmedi.", true); db.collection("calls").doc(id).update({ status:"rejected" }).catch(() => {}); return; }
+  const ref = db.collection("calls").doc(id); call = { ref, stream, dir:"in", num:d.from, un:[] }; showCall(d.from, "Bağlanıyor…");
+  const pc = call.pc = mkpc(stream, ref, "callee"); startDiag(); call.ct = ctimeout();
+  try { await setRemote(pc, d.offer); const a = await pc.createAnswer(); await pc.setLocalDescription(a); await ref.update({ answer:{ type:a.type, sdp:a.sdp }, status:"active" }); }
+  catch (e) { toast("Cevaplanamadı: " + (e.code || e.message), true); return endCall(true); }
   call.un.push(ref.collection("callerC").onSnapshot(s => s.docChanges().forEach(c => c.type === "added" && addCand(pc, c.doc.data()))));
   call.un.push(ref.onSnapshot(s => { const x = s.data(); if (x && x.status === "ended" && call && call.ref === ref) endCall(false); }));
 }
-
-function endCall(notify) {
-  if (!call) return;
-  const c = call; call = null;
-  clearTimeout(c.to); clearTimeout(c.ct); clearInterval(c.tm);
-  ring(false); stopDiag(); c.un.forEach(f => f());
-  try { c.stream.getTracks().forEach(t => t.stop()); } catch (_) {}
-  try { c.pc.close(); } catch (_) {}
+function endCall(notify, status) {
+  if (!call) return; const c = call; call = null;
+  clearTimeout(c.to); clearTimeout(c.ct); clearInterval(c.tm); ring(false); stopDiag(); c.un.forEach(f => f());
+  try { c.stream.getTracks().forEach(t => t.stop()); } catch (_) {} try { c.pc.close(); } catch (_) {}
   if (notify) c.ref.update({ status:"ended" }).catch(() => {});
-  $("remote").srcObject = null;
-  hideVideo();
-  $("callov").classList.add("hidden");
-
-  const dur = c.start ? Math.floor((Date.now() - c.start) / 1000) : 0;
-  logCall(c.num, c.video, c.dir === "out" ? (dur ? "out" : "missed") : "in", dur);
+  $("remote").srcObject = null; $("callov").classList.add("hidden");
   if (c.dir === "out" && other === c.num) {
-    writeMsg({}, dur ? (c.video ? "📹 Görüntülü arama · " : "📞 Sesli arama · ") + Math.floor(dur / 60) + " dk " + (dur % 60) + " sn" : "📞 Cevapsız arama", true);
+    const s = c.start ? Math.floor((Date.now() - c.start) / 1000) : 0;
+    write(c.start ? "📞 Sesli arama · " + Math.floor(s / 60) + " dk " + s % 60 + " sn" : "📞 Cevapsız arama", true);
   }
 }
-function reject() {
-  if (!inc) return;
-  const { id, d } = inc;
-  logCall(d.from, !!d.video, "missed", 0);
-  dropInc();
-  db.collection("calls").doc(id).update({ status:"rejected" }).catch(() => {});
-}
+function reject() { if (!inc) return; const id = inc.id; dropInc(); db.collection("calls").doc(id).update({ status:"rejected" }).catch(() => {}); }
 
-/* ---------- İnternetsiz Yerel Ağ (LAN) QR Modu (Sıfır SDP Bozulması) ---------- */
-let lanPc = null, lanDc = null, lanIsHost = false, lanQr = null;
-function lanBubble(txt, who) {
-  const d = document.createElement("div");
-  d.className = "bub " + (who === "me" ? "me" : "ot");
-  d.innerHTML = `${esc(txt)}<div class="tm">${hm(Date.now())}</div>`;
-  $("lan-msgs").appendChild(d);
-  $("lan-msgs").scrollTop = $("lan-msgs").scrollHeight;
-}
-function lanSetupChannel(ch) {
-  lanDc = ch;
-  lanDc.onopen = () => {
-    if (lanQr) lanQr.stop().catch(() => {});
-    $("lan-setup").classList.add("hidden");
-    $("lan-chat").classList.remove("hidden");
-    lanBubble("Yerel Wi-Fi üzerinden internetsiz bağlantı kuruldu!", "ot");
-  };
-  lanDc.onmessage = e => lanBubble(e.data, "ot");
-}
-async function zipStr(str) {
-  if (typeof CompressionStream === "undefined") return str;
-  const cs = new CompressionStream("deflate-raw");
-  const w = cs.writable.getWriter();
-  w.write(new TextEncoder().encode(str));
-  w.close();
-  const buf = await new Response(cs.readable).arrayBuffer();
-  let bin = "";
-  new Uint8Array(buf).forEach(b => bin += String.fromCharCode(b));
-  return "Z:" + btoa(bin);
-}
-async function unzipStr(raw) {
-  const t = String(raw || "").trim();
-  if (!t.startsWith("Z:")) return t;
-  const bin = atob(t.slice(2));
-  const arr = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-  const ds = new DecompressionStream("deflate-raw");
-  const w = ds.writable.getWriter();
-  w.write(arr);
-  w.close();
-  return await new Response(ds.readable).text();
-}
-async function lanPack(desc) {
-  return await zipStr(JSON.stringify({ type: desc.type, sdp: desc.sdp }));
-}
-async function lanUnpack(raw) {
-  const jsonText = await unzipStr(raw);
-  const o = JSON.parse(jsonText);
-  if (o.type && o.sdp) return { type: o.type, sdp: o.sdp };
-  throw new Error("Bilinmeyen format");
-}
-function lanShowQR(txt) {
-  $("lan-local").value = txt;
-  const box = $("qrcode"); box.innerHTML = "";
-  if (window.QRCode) {
-    box.style.display = "block";
-    new QRCode(box, { text: txt, width: 250, height: 250, colorDark: "#000000", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
-  }
-}
-async function lanWaitIce() {
-  if (lanPc.iceGatheringState === "complete") return;
-  await new Promise(r => {
-    const fn = () => { if (lanPc.iceGatheringState === "complete") { lanPc.removeEventListener("icegatheringstatechange", fn); r(); } };
-    lanPc.addEventListener("icegatheringstatechange", fn);
-    setTimeout(r, 1500);
-  });
-}
-
-/* ---------- Olay Dinleyicileri ---------- */
+/* ---------- Eylemler ---------- */
 const A = {
   go,
   mode: resetAuth,
   logout: () => { if (confirm("Çıkış yapılsın mı?")) auth.signOut(); },
-  tab: t => {
-    document.querySelectorAll(".tab").forEach(b => b.classList.toggle("act", b === t));
-    ["chats", "status", "calls", "family"].forEach(k => $("pane-" + k).classList.toggle("hidden", k !== t.dataset.t));
-    if (t.dataset.t === "calls") renderCalls();
-    if (t.dataset.t === "family") renderShop();
-  },
-  new: newChat,
-  open: t => openChat(t.dataset.n),
-  back: closeChat,
-  send,
-  toggleEmoji: () => $("emoji-bar").classList.toggle("hidden"),
-  insEmoji: t => { $("m-in").value += t.textContent; $("m-in").focus(); },
-  toggleRec,
-  cancelReply: () => { replyObj = null; $("reply-bar").classList.add("hidden"); },
-  closeCtx: () => $("ctx-menu").classList.add("hidden"),
-  react: async t => {
-    if (!ctxMsg || !other) return;
-    const id = cid(me, other), emoji = t.dataset.e;
-    $("ctx-menu").classList.add("hidden");
-    await db.doc(`chats/${id}/messages/${ctxMsg.id}`).set({ reactions: { [me]: emoji } }, { merge:true }).catch(() => {});
-  },
-  doReply: () => {
-    if (!ctxMsg) return;
-    replyObj = { who: ctxMsg.mine ? myName : ((usersMap[other] && usersMap[other].name) || other), text: ctxMsg.txt.slice(0, 80) };
-    $("reply-who").textContent = replyObj.who;
-    $("reply-txt").textContent = replyObj.text;
-    $("reply-bar").classList.remove("hidden");
-    $("ctx-menu").classList.add("hidden");
-    $("m-in").focus();
-  },
-  doCopy: () => {
-    if (ctxMsg) navigator.clipboard?.writeText(ctxMsg.txt);
-    $("ctx-menu").classList.add("hidden");
-    toast("Kopyalandı.");
-  },
-  doDelete: async () => {
-    if (!ctxMsg || !ctxMsg.mine || !other) return;
-    const id = cid(me, other);
-    $("ctx-menu").classList.add("hidden");
-    await db.doc(`chats/${id}/messages/${ctxMsg.id}`).update({ deleted:true, text:"", img:"", audio:"" }).catch(() => {});
-  },
-  postStatus: () => postStatus(),
-  addShop: () => {
-    const t = $("shop-in").value.trim();
-    if (!t) return;
-    shopItems.unshift({ t, done:false });
-    localStorage.setItem("aile-shop", JSON.stringify(shopItems));
-    $("shop-in").value = "";
-    renderShop();
-  },
-  quickAlert: async t => {
-    const keys = Object.keys(chats).sort((a, b) => (chats[b].lastTs || 0) - (chats[a].lastTs || 0));
-    if (!keys.length) return toast("Önce en az bir kişiyle sohbet başlatın.", true);
-    const targetPeer = other || chats[keys[0]].members.find(x => x !== me);
-    let msg = t.dataset.msg;
-    if (t.dataset.gps) {
-      try {
-        const pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout:6000 }));
-        msg += `${pos.coords.latitude.toFixed(5)},${pos.coords.longitude.toFixed(5)}`;
-      } catch (_) { msg = "📍 Konum izni alınamadı ama şu an güvendeyim!"; }
-    }
-    await openChat(targetPeer);
-    writeMsg({ text: msg }, msg);
-    toast("Bildirim gönderildi!");
-  },
-  openSettings: () => {
-    $("set-name").value = myName;
-    $("set-about").value = myAbout;
-    try {
-      const s = JSON.parse(localStorage.getItem("aile-turn") || "{}");
-      $("turn-url").value = s.url || ""; $("turn-user").value = s.username || ""; $("turn-pass").value = s.credential || "";
-    } catch (_) {}
-    $("set-ov").classList.remove("hidden");
-  },
-  closeSettings: () => $("set-ov").classList.add("hidden"),
-  saveSettings: async () => {
-    const nm = $("set-name").value.trim() || myName;
-    const ab = $("set-about").value.trim() || "Çevrimiçi";
-    const turn = { url: $("turn-url").value.trim(), username: $("turn-user").value.trim(), credential: $("turn-pass").value.trim() };
-    myName = nm; myAbout = ab;
-    if (turn.url && turn.username && turn.credential) localStorage.setItem("aile-turn", JSON.stringify(turn));
-    else localStorage.removeItem("aile-turn");
-    paintMe();
-    $("set-ov").classList.add("hidden");
-    if (me) {
-      const payload = { name: nm, about: ab };
-      if (turn.url && turn.username && turn.credential) payload.turn = turn;
-      await db.doc("users/" + me).set(payload, { merge:true }).catch(() => {});
-    }
-    toast("Ayarlar kaydedildi!");
-  },
-  openLan: () => {
-    $("lan-ov").classList.remove("hidden");
-    $("lan-setup").classList.remove("hidden");
-    $("lan-chat").classList.add("hidden");
-    $("lan-btns").classList.remove("hidden");
-    $("lan-step").classList.add("hidden");
-    $("qrcode").style.display = "none";
-    $("qr-reader").style.display = "none";
-  },
-  closeLan: () => {
-    if (lanQr) lanQr.stop().catch(() => {});
-    if (lanPc) { try { lanPc.close(); } catch (_) {} lanPc = null; }
-    $("lan-ov").classList.add("hidden");
-  },
-  lanHost: async () => {
-    lanIsHost = true;
-    lanPc = new RTCPeerConnection({ iceServers: [] });
-    $("lan-btns").classList.add("hidden");
-    $("lan-step").classList.remove("hidden");
-    $("lan-step-txt").textContent = "1. Karşı telefon 'Odaya Katıl' deyip bu QR kodu okutsun:";
-    lanSetupChannel(lanPc.createDataChannel("lan"));
-    const off = await lanPc.createOffer();
-    await lanPc.setLocalDescription(off);
-    await lanWaitIce();
-    lanShowQR(await lanPack(lanPc.localDescription));
-    $("lan-scan-btn").classList.remove("hidden");
-    $("lan-scan-btn").textContent = "2. Karşı Telefonun Cevap QR'ını Oku";
-  },
-  lanGuest: () => {
-    lanIsHost = false;
-    lanPc = new RTCPeerConnection({ iceServers: [] });
-    $("lan-btns").classList.add("hidden");
-    $("lan-step").classList.remove("hidden");
-    $("lan-step-txt").textContent = "Oda kuran telefonun ekranındaki QR kodu okut:";
-    lanPc.ondatachannel = e => lanSetupChannel(e.channel);
-    A.lanScan();
-  },
-  lanScan: async () => {
-    if (!window.Html5Qrcode) return toast("QR tarayıcı yüklenemedi, alttan kodu yapıştırın.", true);
-    const rd = $("qr-reader"); rd.style.display = "block";
-    if (lanQr) { try { await lanQr.stop(); } catch (_) {} }
-    lanQr = new Html5Qrcode("qr-reader", { experimentalFeatures: { useBarCodeDetectorIfSupported: true }, verbose: false });
-    lanQr.start(
-      { facingMode: "environment" },
-      { fps: 15, aspectRatio: 1.0 },
-      async txt => {
-        await lanQr.stop().catch(() => {});
-        rd.style.display = "none";
-        $("lan-remote").value = txt;
-        A.lanApply();
-      }
-    ).catch(() => toast("Kamera açılamadı, alttaki yapıştırma kutusunu kullanın.", true));
-  },
-  lanCopy: () => { navigator.clipboard?.writeText($("lan-local").value); toast("Kod kopyalandı!"); },
-  lanApply: async () => {
-    try {
-      const desc = await lanUnpack($("lan-remote").value);
-      if (desc.type === "offer" && lanIsHost) {
-        return toast("Bu bir oda kurma QR kodu. Oda kuran kişi bunu okutmamalı.", true);
-      }
-      if (desc.type === "answer" && !lanIsHost) {
-        return toast("Bu cevap QR kodunu oda kuran telefon okutmalı.", true);
-      }
-      await lanPc.setRemoteDescription(desc);
-      if (!lanIsHost && desc.type === "offer") {
-        const ans = await lanPc.createAnswer();
-        await lanPc.setLocalDescription(ans);
-        await lanWaitIce();
-        $("lan-step-txt").textContent = "2. Şimdi bu Cevap QR kodunu oda kuran telefona okut:";
-        lanShowQR(await lanPack(lanPc.localDescription));
-      }
-    } catch (e) { toast("Kod okunamadı: " + (e.message || "Tekrar deneyin"), true); }
-  },
-  lanSend: () => {
-    const t = $("lan-in").value.trim();
-    if (!t || !lanDc || lanDc.readyState !== "open") return;
-    lanDc.send(t); lanBubble(t, "me"); $("lan-in").value = "";
-  },
-  dial: () => dialOut(false),
-  vdial: () => dialOut(true),
-  callFromLog: async t => { await openChat(t.dataset.n); dialOut(t.dataset.v === "1"); },
-  flip, acc: accept, rej: reject, hang: () => endCall(true),
-  cam: () => {
-    if (!call) return;
-    const t = call.stream.getVideoTracks()[0];
-    if (!t) return;
-    t.enabled = !t.enabled;
-    $("k-cam").textContent = t.enabled ? "📷 Kamera" : "🚫 Kapalı";
-  },
-  mute: () => {
-    if (!call) return;
-    const t = call.stream.getAudioTracks()[0];
-    if (!t) return;
-    t.enabled = !t.enabled;
-    $("k-mute").textContent = t.enabled ? "🎙️ Sessiz" : "🔇 Aç";
-  },
-  spk: () => {
-    spkLow = !spkLow;
-    $("remote").volume = spkLow ? .35 : 1;
-    $("k-spk").textContent = spkLow ? "🔉 Kısık" : "🔊 Hoparlör";
-  }
+  new: newChat, open: t => openChat(t.dataset.n), back: closeChat, send, dial: dialOut, acc: accept, rej: reject, hang: () => endCall(true),
+  mute: () => { if (!call) return; const t = call.stream.getAudioTracks()[0]; if (!t) return; t.enabled = !t.enabled; $("k-mute").textContent = t.enabled ? "🎙️ Sessiz" : "🔇 Sesi aç"; },
+  spk: () => { spkLow = !spkLow; $("remote").volume = spkLow ? .35 : 1; $("k-spk").textContent = spkLow ? "🔉 Kısık" : "🔊 Hoparlör"; }
 };
-
-document.addEventListener("click", e => {
-  const act = e.target.closest("[data-a]");
-  if (act && A[act.dataset.a]) return A[act.dataset.a](act);
-  const bub = e.target.closest(".bub[data-mid]");
-  if (bub) {
-    ctxMsg = { id: bub.dataset.mid, mine: bub.dataset.mine === "1", txt: bub.dataset.txt };
-    $("ctx-del").classList.toggle("hidden", !ctxMsg.mine);
-    $("ctx-menu").classList.remove("hidden");
-  }
-});
-
-$("a-photo").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try { regPhoto = await shrink(f, 256, 0.75); $("a-pick").innerHTML = `<img src="${regPhoto}" alt="">`; } catch (x) { toast(x.message, true); }
-});
-$("me-photo").addEventListener("change", async e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f || !me) return;
-  try {
-    const p = await shrink(f, 256, 0.75);
-    await db.doc("users/" + me).set({ photo:p }, { merge:true });
-    usersMap[me] = { ...(usersMap[me] || {}), photo:p };
-    paintMe(); toast("Profil fotoğrafı güncellendi.");
-  } catch (x) { toast("Fotoğraf kaydedilemedi: " + (x.message || x), true); }
-});
-$("st-photo").addEventListener("change", async e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  try { const p = await shrink(f, 480, 0.72); await postStatus(p); } catch (x) { toast(x.message, true); }
-});
-$("c-photo").addEventListener("change", async e => {
-  const f = e.target.files[0]; e.target.value = ""; if (!f || !other) return;
-  try { const p = await shrink(f, 520, 0.72); writeMsg({ img:p }, "📷 Fotoğraf"); } catch (x) { toast(x.message, true); }
-});
-
-$("q").addEventListener("input", renderList);
-$("a-code").addEventListener("input", () => {
-  const clean = $("a-code").value.replace(/\D/g, "");
-  if (clean.length === 6 && stage === 1 && !$("a-go").disabled) go();
-});
-$("m-in").addEventListener("input", () => {
-  if (!other || !me) return;
-  clearTimeout(typingTimer);
-  const id = cid(me, other);
-  if (chats[id]) db.doc("chats/" + id).set({ typing: { [me]: Date.now() } }, { merge:true }).catch(() => {});
-  typingTimer = setTimeout(() => {
-    if (chats[id]) db.doc("chats/" + id).set({ typing: { [me]: 0 } }, { merge:true }).catch(() => {});
-  }, 3000);
-});
+document.addEventListener("click", e => { const t = e.target.closest("[data-a]"); if (t && A[t.dataset.a]) A[t.dataset.a](t); });
 $("m-in").addEventListener("keydown", e => { if (e.key === "Enter") send(); });
 ["a-num", "a-code", "a-name"].forEach(i => $(i).addEventListener("keydown", e => { if (e.key === "Enter") go(); }));
-
-if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) $("inapp").classList.remove("hidden");
 const net = () => $("off").classList.toggle("hidden", navigator.onLine);
 addEventListener("online", net); addEventListener("offline", net); net();
-
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").then(reg => {
-    reg.update().catch(() => {});
-  }).catch(() => {});
-  navigator.serviceWorker.addEventListener("controllerchange", () => location.reload());
-}
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 })();
 </script>
 </body>
